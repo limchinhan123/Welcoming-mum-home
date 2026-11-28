@@ -1,0 +1,14 @@
+node_modules
+dist
+playwright-report
+test-results
+package-lock.json
+PLAN.md
+BRIEF_FOR_CURSOR.md
+BRIEF_INPUT.md
+plan_parts
+refs
+public/fonts
+screenshots
+*.png
+*.woff2

@@ -1,0 +1,1 @@
+export { mathCard } from './MathCard';

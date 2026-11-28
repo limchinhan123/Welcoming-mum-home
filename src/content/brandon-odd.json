@@ -1,0 +1,14 @@
+[
+  {
+    "id": "odd-1",
+    "prompt": "Which one is not a fruit?",
+    "options": ["apple", "banana", "carrot", "orange"],
+    "answer": "carrot"
+  },
+  {
+    "id": "odd-2",
+    "prompt": "Which one is not a colour?",
+    "options": ["red", "blue", "door", "green"],
+    "answer": "door"
+  }
+]

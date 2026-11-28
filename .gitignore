@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.log
+*.jsonl
+*.err
+test-results/
+playwright-report/
+.forge/
+
+# private / local-only
+refs/
+shots/
+screenshots/
+plan_parts/
+BRIEF_INPUT.md
+PLAN.md
+BRIEF_FOR_CURSOR.md
+.vercel/

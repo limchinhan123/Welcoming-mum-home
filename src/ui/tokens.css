@@ -1,0 +1,26 @@
+:root {
+  --cream: #fff8ee;
+  --cream2: #f6e9d7;
+  --plaster: #efd9c0;
+  --sage: #9fb394;
+  --sage-dark: #7e9873;
+  --sage-light: #c9d6be;
+  --wood: #c08a62;
+  --wood-dark: #8a5a3c;
+  --blush: #f2b8b5;
+  --rose: #e39a9f;
+  --strawberry: #f28c9b;
+  --blueberry: #7fa7d9;
+  --butter: #f7d98b;
+  --sky-top: #dccbf0;
+  --sky-horizon: #f9d9c3;
+  --hydrangea: #b7a6e0;
+  --brass: #c9a25a;
+  --ink: #4a3b35;
+  --shadow: rgba(107, 78, 90, 0.18);
+  --shadow-soft: rgba(107, 78, 90, 0.15);
+  --font-ui: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --font-read: 'Andika', 'Verdana', sans-serif;
+  --radius: 28px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
