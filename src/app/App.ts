@@ -1,7 +1,8 @@
 import { Clock, Vector3, type Object3D } from 'three';
 import { AudioEngine } from '../audio/AudioEngine';
 import { playMusicKey } from '../audio/synth';
-import { say, unlockSpeech } from '../audio/voice';
+import { Music } from '../audio/music';
+import { Narrator, unlockSpeech } from '../audio/voice';
 import { cheerFor } from '../characters/director';
 import { burstConfetti } from '../fx/confetti';
 import { floatHearts } from '../fx/hearts';
@@ -68,6 +69,8 @@ export function startApp(): void {
   const seedBase = flags.seed ?? Date.now() % 100000;
 
   const audio = new AudioEngine();
+  const narrator = new Narrator(audio);
+  const music = new Music(audio);
   const router = new InputRouter();
   const store = new Store(save, seedBase);
 
@@ -109,7 +112,16 @@ export function startApp(): void {
       onKeep: () => {
         if (store.fsm.state === 'PAUSED') store.send('resume');
       },
-      onMute: () => audio.setMuted(!audio.muted),
+      onMute: () => {
+        audio.setMuted(!audio.muted);
+        if (audio.muted) narrator.stop();
+      },
+      musicOn: audio.musicOn,
+      onMusic: () => {
+        audio.setMusicOn(!audio.musicOn);
+        if (audio.musicOn) void music.start();
+        return audio.musicOn;
+      },
       onTeam: () => store.chargeTeam(1),
       onAgain: () => {
         playCount += 1;
@@ -165,7 +177,7 @@ export function startApp(): void {
 
   function speak(text: string, speaker?: string) {
     ui.subtitle(text, speaker);
-    say(text, audio.muted || !audio.unlocked);
+    narrator.speak(text, speaker);
   }
 
   function refresh() {
@@ -211,6 +223,7 @@ export function startApp(): void {
   function beginPlay(fresh: boolean) {
     audio.unlock();
     unlockSpeech();
+    void music.start();
     try {
       if (!sessionStorage.getItem('raeDoor.silentTip')) {
         sessionStorage.setItem('raeDoor.silentTip', '1');
@@ -270,6 +283,7 @@ export function startApp(): void {
         phaseTimer = fast ? 0.25 : 3.2;
       }
       if (event.state === 'CELEBRATION') {
+        audio.swell();
         director.set('hug');
         choreo.beginEntry();
         ui.subtitle(STRINGS.steffi[4] ?? STRINGS.celebrate, 'steffi');
@@ -513,6 +527,15 @@ export function startApp(): void {
         return { fsm: store.fsm.state, session: store.session, save: store.save };
       },
       renderer: stage.renderer,
+      get audio() {
+        return {
+          musicPlaying: music.playing,
+          musicGain: audio.musicBus?.gain.value ?? 0,
+          masterGain: audio.master?.gain.value ?? 0,
+          muted: audio.muted,
+          musicOn: audio.musicOn,
+        };
+      },
       answerCorrect(lane: PlayerId) {
         store.answerCorrect(lane);
       },

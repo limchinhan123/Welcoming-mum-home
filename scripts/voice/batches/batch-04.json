@@ -1,0 +1,350 @@
+{
+ "name": "batch-04",
+ "text": "Let's open the door for Mummy! Which bag has more bunnies? Mummy's still at the door! Ooh close! Which bag has more strawberries? Daddy takes six! Let's type sun! Who plays beside <pron ipa=\"/reɪ/\">Rae</pron>? <pron ipa=\"/iː/\">ee</pron>. Look a little bird! And six more! Let's type up! Let's type open door! The door is open! How many apples? Which one starts with <pron ipa=\"/oʊ/\">oh</pron>? Daddy takes one! Find the triangle! Which side has the same number of strawberries? Like a penguin! And seven more! <pron ipa=\"/ɛf/\">eff</pron>. How many <pron ipa=\"/tʃɑːwɑːnmuːʃiz/\">chawanmushis</pron>? Which one is the same colour as the yellow bag? The shape lock is open! Let's type door! Which one is the same colour as the purple bag? Which one starts with <pron ipa=\"/ɛm/\">em</pron>? And one more! Which one is green? Which bag has fewer apples? Hello my darlings! Let's type duck! Nice! How many noodles? Which bag has more eggs? Which one is red? Which one starts with <pron ipa=\"/tiː/\">tee</pron>? Muse takes five! How many oranges? Birdie takes five! Let's count together! Birdie takes one!",
+ "items": [
+  {
+   "id": "s-c6c4cf43",
+   "key": "let's open the door for mummy!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Let's open the door for Mummy!",
+   "end": "!"
+  },
+  {
+   "id": "s-b04c411d",
+   "key": "which bag has more bunnies?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more bunnies?",
+   "end": "?"
+  },
+  {
+   "id": "s-df6548bd",
+   "key": "mummy's still at the door!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Mummy's still at the door!",
+   "end": "!"
+  },
+  {
+   "id": "s-bb069bf0",
+   "key": "ooh close!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Ooh close!",
+   "end": "!"
+  },
+  {
+   "id": "s-b43166f1",
+   "key": "which bag has more strawberries?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more strawberries?",
+   "end": "?"
+  },
+  {
+   "id": "s-cb19955c",
+   "key": "daddy takes six!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes six!",
+   "end": "!"
+  },
+  {
+   "id": "s-c1857b50",
+   "key": "let's type sun!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type sun!",
+   "end": "!"
+  },
+  {
+   "id": "s-a7c0ffd2",
+   "key": "who plays beside rae?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Who plays beside <pron ipa=\"/reɪ/\">Rae</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-b3404db6",
+   "key": "letter:e.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/iː/\">ee</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-41491a97",
+   "key": "look a little bird!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Look a little bird!",
+   "end": "!"
+  },
+  {
+   "id": "s-90786b78",
+   "key": "and six more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And six more!",
+   "end": "!"
+  },
+  {
+   "id": "s-18320cc5",
+   "key": "let's type up!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type up!",
+   "end": "!"
+  },
+  {
+   "id": "s-433f92cf",
+   "key": "let's type open door!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type open door!",
+   "end": "!"
+  },
+  {
+   "id": "s-211d04ff",
+   "key": "the door is open!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "The door is open!",
+   "end": "!"
+  },
+  {
+   "id": "s-574672a5",
+   "key": "how many apples?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many apples?",
+   "end": "?"
+  },
+  {
+   "id": "s-ab267a6d",
+   "key": "which one starts with letter:o?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/oʊ/\">oh</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-2a08b568",
+   "key": "daddy takes one!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes one!",
+   "end": "!"
+  },
+  {
+   "id": "s-4d7910f9",
+   "key": "find the triangle!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the triangle!",
+   "end": "!"
+  },
+  {
+   "id": "s-7993b3ae",
+   "key": "which side has the same number of strawberries?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of strawberries?",
+   "end": "?"
+  },
+  {
+   "id": "s-b4cf0b2d",
+   "key": "like a penguin!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like a penguin!",
+   "end": "!"
+  },
+  {
+   "id": "s-00111716",
+   "key": "and seven more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And seven more!",
+   "end": "!"
+  },
+  {
+   "id": "s-5acbb8a1",
+   "key": "letter:f.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/ɛf/\">eff</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-0166b6e6",
+   "key": "how many chawanmushis?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many <pron ipa=\"/tʃɑːwɑːnmuːʃiz/\">chawanmushis</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-7e7c99f1",
+   "key": "which one is the same colour as the yellow bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the yellow bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-b427d673",
+   "key": "the shape lock is open!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "The shape lock is open!",
+   "end": "!"
+  },
+  {
+   "id": "s-1e5072a5",
+   "key": "let's type door!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type door!",
+   "end": "!"
+  },
+  {
+   "id": "s-81085d52",
+   "key": "which one is the same colour as the purple bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the purple bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-25ac4a75",
+   "key": "which one starts with letter:m?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/ɛm/\">em</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-f20e1f8b",
+   "key": "and one more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And one more!",
+   "end": "!"
+  },
+  {
+   "id": "s-f0993fd6",
+   "key": "which one is green?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is green?",
+   "end": "?"
+  },
+  {
+   "id": "s-5c513635",
+   "key": "which bag has fewer apples?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer apples?",
+   "end": "?"
+  },
+  {
+   "id": "s-d20c104a",
+   "key": "hello my darlings!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Hello my darlings!",
+   "end": "!"
+  },
+  {
+   "id": "s-1cb7f7f2",
+   "key": "let's type duck!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type duck!",
+   "end": "!"
+  },
+  {
+   "id": "s-e65ff494",
+   "key": "nice!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Nice!",
+   "end": "!"
+  },
+  {
+   "id": "s-beb2c5b0",
+   "key": "how many noodles?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many noodles?",
+   "end": "?"
+  },
+  {
+   "id": "s-da309089",
+   "key": "which bag has more eggs?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more eggs?",
+   "end": "?"
+  },
+  {
+   "id": "s-08c9b159",
+   "key": "which one is red?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is red?",
+   "end": "?"
+  },
+  {
+   "id": "s-ac4ea4c9",
+   "key": "which one starts with letter:t?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/tiː/\">tee</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-b6d74b7a",
+   "key": "muse takes five!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes five!",
+   "end": "!"
+  },
+  {
+   "id": "s-dd0fac97",
+   "key": "how many oranges?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many oranges?",
+   "end": "?"
+  },
+  {
+   "id": "s-9e49b2f9",
+   "key": "birdie takes five!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes five!",
+   "end": "!"
+  },
+  {
+   "id": "s-a6359d88",
+   "key": "let's count together!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's count together!",
+   "end": "!"
+  },
+  {
+   "id": "s-baaf5c7b",
+   "key": "birdie takes one!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes one!",
+   "end": "!"
+  }
+ ]
+}

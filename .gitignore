@@ -18,3 +18,7 @@ BRIEF_INPUT.md
 PLAN.md
 BRIEF_FOR_CURSOR.md
 .vercel/
+
+# voice pipeline intermediates / raw HeyGen outputs
+scripts/voice/wav/
+scripts/voice/raw/

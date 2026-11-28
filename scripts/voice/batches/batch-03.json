@@ -1,0 +1,390 @@
+{
+ "name": "batch-03",
+ "text": "Muse takes three! Let's type my Muse! Mummy's home! Which bag has more apples? Let's type bus! Muse takes two! Pretend the pizza is too hot! Let's type jam! Let's type I love pizza! Which one is the same colour as the pink bag? Let's type star! <pron ipa=\"/eɪ/\">ay</pron>. Turn the knob together! Let's type pig! Which word does not belong? Let's type Mummy is home! Let's type red! Which side has the same number of apples? Let's type hi bunny! What colour is the front door? Which bag has more dumplings? Like a bunny! Daddy takes four! And four more! Let's type hat! You did it! Which one is the same colour as the green bag? Do your best chicken dance! How many milks? How many dumplings? Hi <pron ipa=\"/reɪ/\">Rae</pron>! How many fishcakes? How many carrots? <pron ipa=\"/biː/\">bee</pron>. Let's type dog! Like a banana! <pron ipa=\"/oʊ/\">oh</pron>. Find the heart! Like an apple! Let's type mum! Which bag has fewer dumplings? How many tomatoes? J k l and semicolon pick a picture. Lovely! Which one is yellow? Daddy takes three! Put Muse back together! How many breads?",
+ "items": [
+  {
+   "id": "s-60855e61",
+   "key": "muse takes three!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes three!",
+   "end": "!"
+  },
+  {
+   "id": "s-ee6f2169",
+   "key": "let's type my muse!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type my Muse!",
+   "end": "!"
+  },
+  {
+   "id": "s-4b0afeb6",
+   "key": "mummy's home!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Mummy's home!",
+   "end": "!"
+  },
+  {
+   "id": "s-ac6597a9",
+   "key": "which bag has more apples?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more apples?",
+   "end": "?"
+  },
+  {
+   "id": "s-d3ef3a1a",
+   "key": "let's type bus!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type bus!",
+   "end": "!"
+  },
+  {
+   "id": "s-38fec0f4",
+   "key": "muse takes two!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes two!",
+   "end": "!"
+  },
+  {
+   "id": "s-7107c28b",
+   "key": "pretend the pizza is too hot!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Pretend the pizza is too hot!",
+   "end": "!"
+  },
+  {
+   "id": "s-c6680ad7",
+   "key": "let's type jam!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type jam!",
+   "end": "!"
+  },
+  {
+   "id": "s-6b8352f1",
+   "key": "let's type i love pizza!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type I love pizza!",
+   "end": "!"
+  },
+  {
+   "id": "s-52dec887",
+   "key": "which one is the same colour as the pink bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the pink bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-caee35e7",
+   "key": "let's type star!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type star!",
+   "end": "!"
+  },
+  {
+   "id": "s-ed5111df",
+   "key": "letter:a.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/eɪ/\">ay</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-986544f4",
+   "key": "turn the knob together!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Turn the knob together!",
+   "end": "!"
+  },
+  {
+   "id": "s-2ad4ef20",
+   "key": "let's type pig!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type pig!",
+   "end": "!"
+  },
+  {
+   "id": "s-d6149ec4",
+   "key": "which word does not belong?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which word does not belong?",
+   "end": "?"
+  },
+  {
+   "id": "s-d88a5f65",
+   "key": "let's type mummy is home!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type Mummy is home!",
+   "end": "!"
+  },
+  {
+   "id": "s-7abe4c05",
+   "key": "let's type red!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type red!",
+   "end": "!"
+  },
+  {
+   "id": "s-63c5a2e5",
+   "key": "which side has the same number of apples?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of apples?",
+   "end": "?"
+  },
+  {
+   "id": "s-8b48b963",
+   "key": "let's type hi bunny!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type hi bunny!",
+   "end": "!"
+  },
+  {
+   "id": "s-8337408e",
+   "key": "what colour is the front door?",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "What colour is the front door?",
+   "end": "?"
+  },
+  {
+   "id": "s-0a670f74",
+   "key": "which bag has more dumplings?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more dumplings?",
+   "end": "?"
+  },
+  {
+   "id": "s-4cc8b7c2",
+   "key": "like a bunny!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like a bunny!",
+   "end": "!"
+  },
+  {
+   "id": "s-63edee17",
+   "key": "daddy takes four!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes four!",
+   "end": "!"
+  },
+  {
+   "id": "s-50af12b0",
+   "key": "and four more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And four more!",
+   "end": "!"
+  },
+  {
+   "id": "s-28597543",
+   "key": "let's type hat!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type hat!",
+   "end": "!"
+  },
+  {
+   "id": "s-47aa2927",
+   "key": "you did it!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "You did it!",
+   "end": "!"
+  },
+  {
+   "id": "s-6948c344",
+   "key": "which one is the same colour as the green bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the green bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-f34cafa7",
+   "key": "do your best chicken dance!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Do your best chicken dance!",
+   "end": "!"
+  },
+  {
+   "id": "s-589fcc23",
+   "key": "how many milks?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many milks?",
+   "end": "?"
+  },
+  {
+   "id": "s-3f8f84e9",
+   "key": "how many dumplings?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many dumplings?",
+   "end": "?"
+  },
+  {
+   "id": "s-c5debd0b",
+   "key": "hi rae!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Hi <pron ipa=\"/reɪ/\">Rae</pron>!",
+   "end": "!"
+  },
+  {
+   "id": "s-bc493b19",
+   "key": "how many fishcakes?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many fishcakes?",
+   "end": "?"
+  },
+  {
+   "id": "s-e9145ad8",
+   "key": "how many carrots?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many carrots?",
+   "end": "?"
+  },
+  {
+   "id": "s-615c3fc2",
+   "key": "letter:b.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/biː/\">bee</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-b6f90f9d",
+   "key": "let's type dog!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type dog!",
+   "end": "!"
+  },
+  {
+   "id": "s-17446927",
+   "key": "like a banana!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like a banana!",
+   "end": "!"
+  },
+  {
+   "id": "s-11c279f1",
+   "key": "letter:o.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/oʊ/\">oh</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-bf5da129",
+   "key": "find the heart!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the heart!",
+   "end": "!"
+  },
+  {
+   "id": "s-4df0bc01",
+   "key": "like an apple!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like an apple!",
+   "end": "!"
+  },
+  {
+   "id": "s-a82a6a1c",
+   "key": "let's type mum!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type mum!",
+   "end": "!"
+  },
+  {
+   "id": "s-4e004534",
+   "key": "which bag has fewer dumplings?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer dumplings?",
+   "end": "?"
+  },
+  {
+   "id": "s-6489853e",
+   "key": "how many tomatoes?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many tomatoes?",
+   "end": "?"
+  },
+  {
+   "id": "s-fb43ebc2",
+   "key": "j k l and semicolon pick a picture.",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "J k l and semicolon pick a picture.",
+   "end": "."
+  },
+  {
+   "id": "s-c506e420",
+   "key": "lovely!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Lovely!",
+   "end": "!"
+  },
+  {
+   "id": "s-ca01b960",
+   "key": "which one is yellow?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is yellow?",
+   "end": "?"
+  },
+  {
+   "id": "s-b4fa8abd",
+   "key": "daddy takes three!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes three!",
+   "end": "!"
+  },
+  {
+   "id": "s-705edc9b",
+   "key": "put muse back together!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Put Muse back together!",
+   "end": "!"
+  },
+  {
+   "id": "s-99c8e5b1",
+   "key": "how many breads?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many breads?",
+   "end": "?"
+  }
+ ]
+}

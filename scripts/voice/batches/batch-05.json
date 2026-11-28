@@ -1,0 +1,294 @@
+{
+ "name": "batch-05",
+ "text": "Rae's favourite noodle bowl? Let's type love! A little blue bird likes to sit on the. Who sets the pace? Find the star! Silly Mummy! Which one starts with <pron ipa=\"/siː/\">see</pron>? Let's type milk! Which side has the same number of noodles? Which one starts with <pron ipa=\"/ɛf/\">eff</pron>? Let's type big hug! Ding dong! Roar like a tiny dinosaur! Put Mummy back together! Which one starts with <pron ipa=\"/biː/\">bee</pron>? <pron ipa=\"/ɛm/\">em</pron>. <pron ipa=\"/ɛn/\">en</pron>. Do a sleepy penguin waddle! Find the square! Let's type hi! Bolt open! Which one starts with <pron ipa=\"/piː/\">pee</pron>? Which one is not like the others? Which one is the same colour as the blue bag? Which bag has fewer penguins? Make the silliest smile for <pron ipa=\"/reɪ/\">Rae</pron>! How many pizzas? Let's type hi Mummy! Let's type cat! How many now? Which one starts with <pron ipa=\"/ɛs/\">ess</pron>? How many broccolis? <pron ipa=\"/reɪ/\">Rae</pron> sets the pace. How many strawberries? <pron ipa=\"/reɪ/\">Rae</pron> tap the chicken when Daddy is done! Which side has the same number of eggs?",
+ "items": [
+  {
+   "id": "s-a9a8ed61",
+   "key": "rae's favourite noodle bowl?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Rae's favourite noodle bowl?",
+   "end": "?"
+  },
+  {
+   "id": "s-c5c442a1",
+   "key": "let's type love!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type love!",
+   "end": "!"
+  },
+  {
+   "id": "s-f28312c4",
+   "key": "a little blue bird likes to sit on the.",
+   "kind": "sentence",
+   "nwords": 9,
+   "text": "A little blue bird likes to sit on the.",
+   "end": "."
+  },
+  {
+   "id": "s-5153e24d",
+   "key": "who sets the pace?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Who sets the pace?",
+   "end": "?"
+  },
+  {
+   "id": "s-874fee89",
+   "key": "find the star!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the star!",
+   "end": "!"
+  },
+  {
+   "id": "s-0f909f6b",
+   "key": "silly mummy!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Silly Mummy!",
+   "end": "!"
+  },
+  {
+   "id": "s-ab6984db",
+   "key": "which one starts with letter:c?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/siː/\">see</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-313000f2",
+   "key": "let's type milk!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type milk!",
+   "end": "!"
+  },
+  {
+   "id": "s-62454e38",
+   "key": "which side has the same number of noodles?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of noodles?",
+   "end": "?"
+  },
+  {
+   "id": "s-097edbce",
+   "key": "which one starts with letter:f?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/ɛf/\">eff</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-dedeb489",
+   "key": "let's type big hug!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type big hug!",
+   "end": "!"
+  },
+  {
+   "id": "s-44d27c63",
+   "key": "ding dong!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Ding dong!",
+   "end": "!"
+  },
+  {
+   "id": "s-88bbfcf5",
+   "key": "roar like a tiny dinosaur!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Roar like a tiny dinosaur!",
+   "end": "!"
+  },
+  {
+   "id": "s-55883512",
+   "key": "put mummy back together!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Put Mummy back together!",
+   "end": "!"
+  },
+  {
+   "id": "s-f90bc1ce",
+   "key": "which one starts with letter:b?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/biː/\">bee</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-1108af8a",
+   "key": "letter:m.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/ɛm/\">em</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-717cb794",
+   "key": "letter:n.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/ɛn/\">en</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-ee22ec96",
+   "key": "do a sleepy penguin waddle!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Do a sleepy penguin waddle!",
+   "end": "!"
+  },
+  {
+   "id": "s-4ee96bbc",
+   "key": "find the square!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the square!",
+   "end": "!"
+  },
+  {
+   "id": "s-1fa5dd7b",
+   "key": "let's type hi!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type hi!",
+   "end": "!"
+  },
+  {
+   "id": "s-f177e659",
+   "key": "bolt open!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Bolt open!",
+   "end": "!"
+  },
+  {
+   "id": "s-d5c9968a",
+   "key": "which one starts with letter:p?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/piː/\">pee</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-8fb630c4",
+   "key": "which one is not like the others?",
+   "kind": "sentence",
+   "nwords": 7,
+   "text": "Which one is not like the others?",
+   "end": "?"
+  },
+  {
+   "id": "s-ac7bb20b",
+   "key": "which one is the same colour as the blue bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the blue bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-1491de39",
+   "key": "which bag has fewer penguins?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer penguins?",
+   "end": "?"
+  },
+  {
+   "id": "s-d2f2196e",
+   "key": "make the silliest smile for rae!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Make the silliest smile for <pron ipa=\"/reɪ/\">Rae</pron>!",
+   "end": "!"
+  },
+  {
+   "id": "s-6e16a33e",
+   "key": "how many pizzas?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many pizzas?",
+   "end": "?"
+  },
+  {
+   "id": "s-a28dd358",
+   "key": "let's type hi mummy!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type hi Mummy!",
+   "end": "!"
+  },
+  {
+   "id": "s-f6e0c0c5",
+   "key": "let's type cat!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type cat!",
+   "end": "!"
+  },
+  {
+   "id": "s-8a538708",
+   "key": "how many now?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many now?",
+   "end": "?"
+  },
+  {
+   "id": "s-e16d1984",
+   "key": "which one starts with letter:s?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/ɛs/\">ess</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-a743b104",
+   "key": "how many broccolis?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many broccolis?",
+   "end": "?"
+  },
+  {
+   "id": "s-a549fd01",
+   "key": "rae sets the pace.",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "<pron ipa=\"/reɪ/\">Rae</pron> sets the pace.",
+   "end": "."
+  },
+  {
+   "id": "s-06d8caaa",
+   "key": "how many strawberries?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many strawberries?",
+   "end": "?"
+  },
+  {
+   "id": "s-7c4a6de1",
+   "key": "rae tap the chicken when daddy is done!",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "<pron ipa=\"/reɪ/\">Rae</pron> tap the chicken when Daddy is done!",
+   "end": "!"
+  },
+  {
+   "id": "s-9bffff52",
+   "key": "which side has the same number of eggs?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of eggs?",
+   "end": "?"
+  }
+ ]
+}

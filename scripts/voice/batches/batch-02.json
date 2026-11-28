@@ -1,0 +1,358 @@
+{
+ "name": "batch-02",
+ "text": "That's it! Let's type <pron ipa=\"/reɪ/\">Rae</pron>! Let's type egg! Let's type yum pizza! Here I come! Which one is the same colour as the orange bag? And two more! Let's type Muse! Let's type home! <pron ipa=\"/diː/\">dee</pron>. Birdie takes two! How many locks are on the toy door? <pron ipa=\"/ɛs/\">ess</pron>. Which bag has fewer noodles? Which side has the same number of dumplings? Which bag has fewer eggs? Yes! What comes next? Let's type open the door! <pron ipa=\"/tʃɑːwɑːnmuːʃi/\">chawanmushi</pron> is a little. Give Muse a tickle attack! The door is opening! Which bag has more penguins? <pron ipa=\"/piː/\">pee</pron>. Let's tap it together! Wiggle like a noodle! Which one starts with <pron ipa=\"/diː/\">dee</pron>? Which bag has fewer bunnies? How many eggs? Which bag has fewer strawberries? Muse takes one! Hop on one foot and wave! Another bolt open! Find the moon! Type the answer then press enter. <pron ipa=\"/siː/\">see</pron>. Let's type hen! Let's type red apple! Like an orange! And five more! Like a grape! Is it this one or this one? Which one is pink? Bag on my head!",
+ "items": [
+  {
+   "id": "s-61ac83d9",
+   "key": "that's it!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "That's it!",
+   "end": "!"
+  },
+  {
+   "id": "s-2e7df7c4",
+   "key": "let's type rae!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type <pron ipa=\"/reɪ/\">Rae</pron>!",
+   "end": "!"
+  },
+  {
+   "id": "s-1549970b",
+   "key": "let's type egg!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type egg!",
+   "end": "!"
+  },
+  {
+   "id": "s-a9a7c16f",
+   "key": "let's type yum pizza!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type yum pizza!",
+   "end": "!"
+  },
+  {
+   "id": "s-f28ec566",
+   "key": "here i come!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Here I come!",
+   "end": "!"
+  },
+  {
+   "id": "s-bb8fd039",
+   "key": "which one is the same colour as the orange bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the orange bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-8fe413aa",
+   "key": "and two more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And two more!",
+   "end": "!"
+  },
+  {
+   "id": "s-97cc86bd",
+   "key": "let's type muse!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type Muse!",
+   "end": "!"
+  },
+  {
+   "id": "s-3a066b4e",
+   "key": "let's type home!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type home!",
+   "end": "!"
+  },
+  {
+   "id": "s-703ba720",
+   "key": "letter:d.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/diː/\">dee</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-458b08f0",
+   "key": "birdie takes two!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes two!",
+   "end": "!"
+  },
+  {
+   "id": "s-0b5945dd",
+   "key": "how many locks are on the toy door?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "How many locks are on the toy door?",
+   "end": "?"
+  },
+  {
+   "id": "s-d22a7ae9",
+   "key": "letter:s.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/ɛs/\">ess</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-6b50d941",
+   "key": "which bag has fewer noodles?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer noodles?",
+   "end": "?"
+  },
+  {
+   "id": "s-7d379f85",
+   "key": "which side has the same number of dumplings?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of dumplings?",
+   "end": "?"
+  },
+  {
+   "id": "s-ab21d8e1",
+   "key": "which bag has fewer eggs?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer eggs?",
+   "end": "?"
+  },
+  {
+   "id": "s-8a1519af",
+   "key": "yes!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Yes!",
+   "end": "!"
+  },
+  {
+   "id": "s-374c5035",
+   "key": "what comes next?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "What comes next?",
+   "end": "?"
+  },
+  {
+   "id": "s-001ba504",
+   "key": "let's type open the door!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type open the door!",
+   "end": "!"
+  },
+  {
+   "id": "s-96ad9e32",
+   "key": "chawanmushi is a little.",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "<pron ipa=\"/tʃɑːwɑːnmuːʃi/\">chawanmushi</pron> is a little.",
+   "end": "."
+  },
+  {
+   "id": "s-7059279e",
+   "key": "give muse a tickle attack!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Give Muse a tickle attack!",
+   "end": "!"
+  },
+  {
+   "id": "s-e7636088",
+   "key": "the door is opening!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "The door is opening!",
+   "end": "!"
+  },
+  {
+   "id": "s-083d259d",
+   "key": "which bag has more penguins?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more penguins?",
+   "end": "?"
+  },
+  {
+   "id": "s-90f915d5",
+   "key": "letter:p.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/piː/\">pee</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-2951a133",
+   "key": "let's tap it together!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's tap it together!",
+   "end": "!"
+  },
+  {
+   "id": "s-69dfb406",
+   "key": "wiggle like a noodle!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Wiggle like a noodle!",
+   "end": "!"
+  },
+  {
+   "id": "s-edf10b78",
+   "key": "which one starts with letter:d?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/diː/\">dee</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-3616803a",
+   "key": "which bag has fewer bunnies?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer bunnies?",
+   "end": "?"
+  },
+  {
+   "id": "s-b65ec822",
+   "key": "how many eggs?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many eggs?",
+   "end": "?"
+  },
+  {
+   "id": "s-ec1c3c3d",
+   "key": "which bag has fewer strawberries?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer strawberries?",
+   "end": "?"
+  },
+  {
+   "id": "s-f231a0d0",
+   "key": "muse takes one!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes one!",
+   "end": "!"
+  },
+  {
+   "id": "s-a713cb71",
+   "key": "hop on one foot and wave!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Hop on one foot and wave!",
+   "end": "!"
+  },
+  {
+   "id": "s-1c65ad48",
+   "key": "another bolt open!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Another bolt open!",
+   "end": "!"
+  },
+  {
+   "id": "s-dde322d5",
+   "key": "find the moon!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the moon!",
+   "end": "!"
+  },
+  {
+   "id": "s-66588e29",
+   "key": "type the answer then press enter.",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Type the answer then press enter.",
+   "end": "."
+  },
+  {
+   "id": "s-3ddbd54c",
+   "key": "letter:c.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/siː/\">see</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-8e1b759a",
+   "key": "let's type hen!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type hen!",
+   "end": "!"
+  },
+  {
+   "id": "s-ccc6f8f3",
+   "key": "let's type red apple!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Let's type red apple!",
+   "end": "!"
+  },
+  {
+   "id": "s-be4a5988",
+   "key": "like an orange!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like an orange!",
+   "end": "!"
+  },
+  {
+   "id": "s-ac67620e",
+   "key": "and five more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And five more!",
+   "end": "!"
+  },
+  {
+   "id": "s-976385b5",
+   "key": "like a grape!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like a grape!",
+   "end": "!"
+  },
+  {
+   "id": "s-a1e51f1a",
+   "key": "is it this one or this one?",
+   "kind": "sentence",
+   "nwords": 7,
+   "text": "Is it this one or this one?",
+   "end": "?"
+  },
+  {
+   "id": "s-6a926ea4",
+   "key": "which one is pink?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is pink?",
+   "end": "?"
+  },
+  {
+   "id": "s-c9be3ec7",
+   "key": "bag on my head!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Bag on my head!",
+   "end": "!"
+  }
+ ]
+}

@@ -12,3 +12,8 @@ public/fonts
 screenshots
 *.png
 *.woff2
+scripts/voice/raw/
+scripts/voice/batches/
+scripts/voice/inventory.json
+scripts/voice/bank-plan.json
+public/voice/manifest.json

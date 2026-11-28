@@ -20,9 +20,8 @@ Brandon, Rae (holding Muse), and Steffi are meshes generated with [TRELLIS](http
 
 ## Audio
 
-Every note in this slice is synthesised in WebAudio. See `public/audio/CREDITS.md`.
+Narrator clips: HeyGen Voice (owner's plan). Music: original loop, CC0. Notes and chimes: WebAudio. See `public/audio/CREDITS.md`.
 
 ## TODO
 
-- Pre-rendered voice clips (local Kokoro script only; not run here)
 - Kenney or other CC0 sound files, if a later slice stops synthesising a cue

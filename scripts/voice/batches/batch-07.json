@@ -1,0 +1,475 @@
+{
+ "name": "batch-07",
+ "text": "six, orange, twelve, milks, ten, nineteen, sixty, zero, five, <pron ipa=\"/tʃɑːwɑːnmuːʃiz/\">chawanmushis</pron>, plus, fourteen, apple, twenty, bananas, times, oranges, dumplings, pizzas, carrot, divided by, breads, take away, carrots, seven, eight, nine, bunnies, tomatoes, eighty, two, one, eighteen, thirty, noodles, pizza, sixteen, strawberries, penguins, banana, forty, there are, broccolis, broccoli, fishcake, tomato, seventeen, bread, fifty, three, strawberry, fishcakes, apples, dumpling, seventy, ninety, <pron ipa=\"/tʃɑːwɑːnmuːʃi/\">chawanmushi</pron>, egg, thirteen, penguin, four, bunny, eleven, milk, eggs, noodle, fifteen.",
+ "items": [
+  {
+   "id": "f-bec9703f",
+   "key": "six",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "six"
+  },
+  {
+   "id": "f-ef0ebbb7",
+   "key": "orange",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "orange"
+  },
+  {
+   "id": "f-b521f939",
+   "key": "twelve",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "twelve"
+  },
+  {
+   "id": "f-9a1a2619",
+   "key": "milks",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "milks"
+  },
+  {
+   "id": "f-dd356244",
+   "key": "ten",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "ten"
+  },
+  {
+   "id": "f-885c39ac",
+   "key": "nineteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "nineteen"
+  },
+  {
+   "id": "f-387f1fe4",
+   "key": "sixty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "sixty"
+  },
+  {
+   "id": "f-aa8c4133",
+   "key": "zero",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "zero"
+  },
+  {
+   "id": "f-4db2c1df",
+   "key": "five",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "five"
+  },
+  {
+   "id": "f-8734d793",
+   "key": "chawanmushis",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "<pron ipa=\"/tʃɑːwɑːnmuːʃiz/\">chawanmushis</pron>"
+  },
+  {
+   "id": "f-6a8437dd",
+   "key": "plus",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "plus"
+  },
+  {
+   "id": "f-8a13a01d",
+   "key": "fourteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "fourteen"
+  },
+  {
+   "id": "f-d0be2dc4",
+   "key": "apple",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "apple"
+  },
+  {
+   "id": "f-fc955a19",
+   "key": "twenty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "twenty"
+  },
+  {
+   "id": "f-d13218f1",
+   "key": "bananas",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "bananas"
+  },
+  {
+   "id": "f-7196b587",
+   "key": "times",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "times"
+  },
+  {
+   "id": "f-bda04628",
+   "key": "oranges",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "oranges"
+  },
+  {
+   "id": "f-2bf16a1c",
+   "key": "dumplings",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "dumplings"
+  },
+  {
+   "id": "f-bda42a3d",
+   "key": "pizzas",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "pizzas"
+  },
+  {
+   "id": "f-d8bfad4b",
+   "key": "carrot",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "carrot"
+  },
+  {
+   "id": "f-2279b244",
+   "key": "divided by",
+   "kind": "fragment",
+   "nwords": 2,
+   "text": "divided by"
+  },
+  {
+   "id": "f-4b588ae5",
+   "key": "breads",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "breads"
+  },
+  {
+   "id": "f-66acf4ae",
+   "key": "take away",
+   "kind": "fragment",
+   "nwords": 2,
+   "text": "take away"
+  },
+  {
+   "id": "f-f890d494",
+   "key": "carrots",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "carrots"
+  },
+  {
+   "id": "f-a00bbe56",
+   "key": "seven",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "seven"
+  },
+  {
+   "id": "f-d479fa0e",
+   "key": "eight",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "eight"
+  },
+  {
+   "id": "f-b4ddce18",
+   "key": "nine",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "nine"
+  },
+  {
+   "id": "f-b2442613",
+   "key": "bunnies",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "bunnies"
+  },
+  {
+   "id": "f-404db29d",
+   "key": "tomatoes",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "tomatoes"
+  },
+  {
+   "id": "f-20cec707",
+   "key": "eighty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "eighty"
+  },
+  {
+   "id": "f-ad782ecd",
+   "key": "two",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "two"
+  },
+  {
+   "id": "f-fe05bcdc",
+   "key": "one",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "one"
+  },
+  {
+   "id": "f-70c6adb6",
+   "key": "eighteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "eighteen"
+  },
+  {
+   "id": "f-c54450b3",
+   "key": "thirty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "thirty"
+  },
+  {
+   "id": "f-00ac24f8",
+   "key": "noodles",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "noodles"
+  },
+  {
+   "id": "f-1f6ccd2b",
+   "key": "pizza",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "pizza"
+  },
+  {
+   "id": "f-c0d94d09",
+   "key": "sixteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "sixteen"
+  },
+  {
+   "id": "f-ee9362bf",
+   "key": "strawberries",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "strawberries"
+  },
+  {
+   "id": "f-23871edd",
+   "key": "penguins",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "penguins"
+  },
+  {
+   "id": "f-250e77f1",
+   "key": "banana",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "banana"
+  },
+  {
+   "id": "f-88ddff0d",
+   "key": "forty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "forty"
+  },
+  {
+   "id": "f-b4df6f28",
+   "key": "there are",
+   "kind": "fragment",
+   "nwords": 2,
+   "text": "there are"
+  },
+  {
+   "id": "f-11d2b3b5",
+   "key": "broccolis",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "broccolis"
+  },
+  {
+   "id": "f-14400de4",
+   "key": "broccoli",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "broccoli"
+  },
+  {
+   "id": "f-c4221372",
+   "key": "fishcake",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "fishcake"
+  },
+  {
+   "id": "f-321f6b7e",
+   "key": "tomato",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "tomato"
+  },
+  {
+   "id": "f-c1777d8e",
+   "key": "seventeen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "seventeen"
+  },
+  {
+   "id": "f-6ff291d8",
+   "key": "bread",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "bread"
+  },
+  {
+   "id": "f-1f7a7912",
+   "key": "fifty",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "fifty"
+  },
+  {
+   "id": "f-b802f384",
+   "key": "three",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "three"
+  },
+  {
+   "id": "f-c0b51c46",
+   "key": "strawberry",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "strawberry"
+  },
+  {
+   "id": "f-75d7776f",
+   "key": "fishcakes",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "fishcakes"
+  },
+  {
+   "id": "f-76c2436b",
+   "key": "apples",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "apples"
+  },
+  {
+   "id": "f-43676677",
+   "key": "dumpling",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "dumpling"
+  },
+  {
+   "id": "f-bb0c0c86",
+   "key": "seventy",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "seventy"
+  },
+  {
+   "id": "f-fd3575d2",
+   "key": "ninety",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "ninety"
+  },
+  {
+   "id": "f-5df13085",
+   "key": "chawanmushi",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "<pron ipa=\"/tʃɑːwɑːnmuːʃi/\">chawanmushi</pron>"
+  },
+  {
+   "id": "f-4fa6024f",
+   "key": "egg",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "egg"
+  },
+  {
+   "id": "f-c24f5cff",
+   "key": "thirteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "thirteen"
+  },
+  {
+   "id": "f-73335c22",
+   "key": "penguin",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "penguin"
+  },
+  {
+   "id": "f-9f8f7eec",
+   "key": "four",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "four"
+  },
+  {
+   "id": "f-8bb4ebd4",
+   "key": "bunny",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "bunny"
+  },
+  {
+   "id": "f-cc5a0c50",
+   "key": "eleven",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "eleven"
+  },
+  {
+   "id": "f-cf5dbf0e",
+   "key": "milk",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "milk"
+  },
+  {
+   "id": "f-bd111dcb",
+   "key": "eggs",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "eggs"
+  },
+  {
+   "id": "f-0438a6c8",
+   "key": "noodle",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "noodle"
+  },
+  {
+   "id": "f-5cf896e6",
+   "key": "fifteen",
+   "kind": "fragment",
+   "nwords": 1,
+   "text": "fifteen"
+  }
+ ]
+}

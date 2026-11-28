@@ -266,6 +266,21 @@ body.post-on #view-wrap::before {
 .hud-btn.right {
   right: 12px;
 }
+.hud-btn.right.second {
+  right: 78px;
+}
+@media (max-width: 640px) {
+  .hud-btn.right.second {
+    right: 12px;
+    top: 76px;
+    width: 48px;
+    height: 48px;
+  }
+}
+.hud-btn.off {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
 
 .ribbon {
   position: absolute;

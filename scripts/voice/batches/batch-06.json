@@ -1,0 +1,126 @@
+{
+ "name": "batch-06",
+ "text": "Muse takes six! Which bag has fewer pizzas? Let's type yes! Like a broccoli! Blow a kiss to the door! Which bag has more noodles? Night night <pron ipa=\"/reɪ/\">Rae</pron>! Which one starts with <pron ipa=\"/ɛn/\">en</pron>? Birdie takes six! Which side has the same number of bunnies? Let's type cup! Which one is not a fruit? Which side has the same number of penguins? Put <pron ipa=\"/reɪ/\">Rae</pron> back together! Flap your arms like the little bird!",
+ "items": [
+  {
+   "id": "s-0f2dfb29",
+   "key": "muse takes six!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes six!",
+   "end": "!"
+  },
+  {
+   "id": "s-13621017",
+   "key": "which bag has fewer pizzas?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has fewer pizzas?",
+   "end": "?"
+  },
+  {
+   "id": "s-5af3e7e4",
+   "key": "let's type yes!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type yes!",
+   "end": "!"
+  },
+  {
+   "id": "s-7efcfeee",
+   "key": "like a broccoli!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Like a broccoli!",
+   "end": "!"
+  },
+  {
+   "id": "s-c1a1c7c9",
+   "key": "blow a kiss to the door!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Blow a kiss to the door!",
+   "end": "!"
+  },
+  {
+   "id": "s-2d590bc1",
+   "key": "which bag has more noodles?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more noodles?",
+   "end": "?"
+  },
+  {
+   "id": "s-3c11ddb1",
+   "key": "night night rae!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Night night <pron ipa=\"/reɪ/\">Rae</pron>!",
+   "end": "!"
+  },
+  {
+   "id": "s-3d2d2665",
+   "key": "which one starts with letter:n?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/ɛn/\">en</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-641f5295",
+   "key": "birdie takes six!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes six!",
+   "end": "!"
+  },
+  {
+   "id": "s-27a6f975",
+   "key": "which side has the same number of bunnies?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of bunnies?",
+   "end": "?"
+  },
+  {
+   "id": "s-f420acbb",
+   "key": "let's type cup!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type cup!",
+   "end": "!"
+  },
+  {
+   "id": "s-5b1a80ca",
+   "key": "which one is not a fruit?",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Which one is not a fruit?",
+   "end": "?"
+  },
+  {
+   "id": "s-a0550aa1",
+   "key": "which side has the same number of penguins?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of penguins?",
+   "end": "?"
+  },
+  {
+   "id": "s-7cf56721",
+   "key": "put rae back together!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Put <pron ipa=\"/reɪ/\">Rae</pron> back together!",
+   "end": "!"
+  },
+  {
+   "id": "s-9098920f",
+   "key": "flap your arms like the little bird!",
+   "kind": "sentence",
+   "nwords": 7,
+   "text": "Flap your arms like the little bird!",
+   "end": "!"
+  }
+ ]
+}

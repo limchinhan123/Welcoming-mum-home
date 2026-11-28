@@ -35,9 +35,15 @@ npm run lint && npm test && npm run build && npm run e2e
 
 Play again mixes the seed with the play count, so `?seed=1` still deals a fresh set the next time.
 
-## Voice
+## Voice and music
 
-The game speaks with the browser's Web Speech API. Clips are optional. `scripts/voice/render.py` is the local Kokoro recipe. It is not run here. See `docs/recording-guide.md`.
+The narrator is a bank of 300 pre-rendered HeyGen clips in `public/voice/` (about 1.7 MB, loaded per clip on demand).
+Prompts are joined from whole-sentence and word clips. A line with a missing piece falls back to the device's
+Web Speech voice. Background music is an original loop (`public/audio/music/cozy-loop.mp3`) that ducks under the
+narrator. The 🔊 button mutes everything; 🎵 toggles only the music and is remembered. See `public/audio/CREDITS.md`.
+
+Rebuilding the bank: `npx tsx scripts/voice/inventory.ts && npx tsx scripts/voice/plan.ts && npx tsx scripts/voice/prepare.ts`,
+render each `scripts/voice/batches/batch-NN.txt` with the voice, save word timestamps to `raw/`, then `python3 scripts/voice/build_clips.py`.
 
 ## Likeness
 

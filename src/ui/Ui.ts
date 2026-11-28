@@ -22,6 +22,9 @@ export interface UiHandlers extends GameplayHandlers {
   onPause: () => void;
   onKeep: () => void;
   onMute: () => void;
+  /** Toggles background music and returns the new state. */
+  onMusic: () => boolean;
+  musicOn: boolean;
   onAgain: () => void;
   onDone: () => void;
   onCelebrateSkip: () => void;
@@ -67,6 +70,18 @@ export class Ui {
       text: '🔊',
       'aria-label': 'Sound',
     });
+    const musicBtn = h('button', {
+      class: handlers.musicOn ? 'hud-btn right second' : 'hud-btn right second off',
+      type: 'button',
+      text: '🎵',
+      'aria-label': 'Music',
+    });
+    musicBtn.setAttribute('aria-pressed', String(handlers.musicOn));
+    musicBtn.addEventListener('click', () => {
+      const on = handlers.onMusic();
+      musicBtn.classList.toggle('off', !on);
+      musicBtn.setAttribute('aria-pressed', String(on));
+    });
     pauseBtn.addEventListener('click', handlers.onPause);
     muteBtn.addEventListener('click', () => {
       muteBtn.textContent = muteBtn.textContent === '🔊' ? '🔇' : '🔊';
@@ -80,6 +95,7 @@ export class Ui {
       this.play.root,
       pauseBtn,
       muteBtn,
+      musicBtn,
       this.pause,
       celebration,
       this.stickers.el,

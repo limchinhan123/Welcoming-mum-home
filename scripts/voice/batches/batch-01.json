@@ -1,0 +1,382 @@
+{
+ "name": "batch-01",
+ "text": "Let's type box! Which one is purple? Which one starts with <pron ipa=\"/eɪ/\">ay</pron>? How many are left? <pron ipa=\"/tiː/\">tee</pron>. Which one is orange? Put the house back together! Let's type bag! Let's keep going! Put the bags back together! Let's type I see a cat! How many penguins? The baguette bonked me! Muse takes four! Daddy takes two! I am home! What does <pron ipa=\"/reɪ/\">Rae</pron> love to hug? Oops! And three more! Love that! Which one is blue? Birdie takes four! Let's type fish! Which side has the same number of pizzas? How many bunnies? Which one is the same colour as the red bag? Clap a happy rhythm! Let's type cake! Birdie takes three! Let's type I love you! Let's type I love Muse! Let's type book! Which one starts with <pron ipa=\"/iː/\">ee</pron>? Yay! Which bag has more pizzas? Which food is a penguin friend not a snack? Find the circle! Who is at the door with the bags? Hi Daddy. Super! Daddy takes five! What colour is muse's shirt? How many bananas? Say Mummy is the best in a robot voice! The chain is off! Let's type I can type! Mummy is carrying too many.",
+ "items": [
+  {
+   "id": "s-d9a338d5",
+   "key": "let's type box!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type box!",
+   "end": "!"
+  },
+  {
+   "id": "s-d918f042",
+   "key": "which one is purple?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is purple?",
+   "end": "?"
+  },
+  {
+   "id": "s-b6e945c6",
+   "key": "which one starts with letter:a?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/eɪ/\">ay</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-b7de58d2",
+   "key": "how many are left?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "How many are left?",
+   "end": "?"
+  },
+  {
+   "id": "s-340a2be3",
+   "key": "letter:t.",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "<pron ipa=\"/tiː/\">tee</pron>.",
+   "end": "."
+  },
+  {
+   "id": "s-55c15559",
+   "key": "which one is orange?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is orange?",
+   "end": "?"
+  },
+  {
+   "id": "s-b43a61b1",
+   "key": "put the house back together!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Put the house back together!",
+   "end": "!"
+  },
+  {
+   "id": "s-8a017d00",
+   "key": "let's type bag!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type bag!",
+   "end": "!"
+  },
+  {
+   "id": "s-40fd707a",
+   "key": "let's keep going!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's keep going!",
+   "end": "!"
+  },
+  {
+   "id": "s-abd448bc",
+   "key": "put the bags back together!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Put the bags back together!",
+   "end": "!"
+  },
+  {
+   "id": "s-58aaf929",
+   "key": "let's type i see a cat!",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "Let's type I see a cat!",
+   "end": "!"
+  },
+  {
+   "id": "s-6551a7fa",
+   "key": "how many penguins?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many penguins?",
+   "end": "?"
+  },
+  {
+   "id": "s-4c9ae683",
+   "key": "the baguette bonked me!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "The baguette bonked me!",
+   "end": "!"
+  },
+  {
+   "id": "s-9a738060",
+   "key": "muse takes four!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Muse takes four!",
+   "end": "!"
+  },
+  {
+   "id": "s-8f89ae4e",
+   "key": "daddy takes two!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes two!",
+   "end": "!"
+  },
+  {
+   "id": "s-bd210c0a",
+   "key": "i am home!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "I am home!",
+   "end": "!"
+  },
+  {
+   "id": "s-a540b609",
+   "key": "what does rae love to hug?",
+   "kind": "sentence",
+   "nwords": 6,
+   "text": "What does <pron ipa=\"/reɪ/\">Rae</pron> love to hug?",
+   "end": "?"
+  },
+  {
+   "id": "s-0ebffe9b",
+   "key": "oops!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Oops!",
+   "end": "!"
+  },
+  {
+   "id": "s-b00d3dd4",
+   "key": "and three more!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "And three more!",
+   "end": "!"
+  },
+  {
+   "id": "s-5c7fdc04",
+   "key": "love that!",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Love that!",
+   "end": "!"
+  },
+  {
+   "id": "s-74a4f98e",
+   "key": "which one is blue?",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Which one is blue?",
+   "end": "?"
+  },
+  {
+   "id": "s-b71ca694",
+   "key": "birdie takes four!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes four!",
+   "end": "!"
+  },
+  {
+   "id": "s-30e02465",
+   "key": "let's type fish!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type fish!",
+   "end": "!"
+  },
+  {
+   "id": "s-dd2cb56c",
+   "key": "which side has the same number of pizzas?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Which side has the same number of pizzas?",
+   "end": "?"
+  },
+  {
+   "id": "s-b040f8a0",
+   "key": "how many bunnies?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many bunnies?",
+   "end": "?"
+  },
+  {
+   "id": "s-b05b9ea2",
+   "key": "which one is the same colour as the red bag?",
+   "kind": "sentence",
+   "nwords": 10,
+   "text": "Which one is the same colour as the red bag?",
+   "end": "?"
+  },
+  {
+   "id": "s-5fe755f5",
+   "key": "clap a happy rhythm!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "Clap a happy rhythm!",
+   "end": "!"
+  },
+  {
+   "id": "s-96206516",
+   "key": "let's type cake!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type cake!",
+   "end": "!"
+  },
+  {
+   "id": "s-b71431a2",
+   "key": "birdie takes three!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Birdie takes three!",
+   "end": "!"
+  },
+  {
+   "id": "s-321b7929",
+   "key": "let's type i love you!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type I love you!",
+   "end": "!"
+  },
+  {
+   "id": "s-698acadc",
+   "key": "let's type i love muse!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type I love Muse!",
+   "end": "!"
+  },
+  {
+   "id": "s-54871fba",
+   "key": "let's type book!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Let's type book!",
+   "end": "!"
+  },
+  {
+   "id": "s-c45fa59f",
+   "key": "which one starts with letter:e?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which one starts with <pron ipa=\"/iː/\">ee</pron>?",
+   "end": "?"
+  },
+  {
+   "id": "s-415f1412",
+   "key": "yay!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Yay!",
+   "end": "!"
+  },
+  {
+   "id": "s-22c9a297",
+   "key": "which bag has more pizzas?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Which bag has more pizzas?",
+   "end": "?"
+  },
+  {
+   "id": "s-14415e8b",
+   "key": "which food is a penguin friend not a snack?",
+   "kind": "sentence",
+   "nwords": 9,
+   "text": "Which food is a penguin friend not a snack?",
+   "end": "?"
+  },
+  {
+   "id": "s-56518049",
+   "key": "find the circle!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Find the circle!",
+   "end": "!"
+  },
+  {
+   "id": "s-b142b0a0",
+   "key": "who is at the door with the bags?",
+   "kind": "sentence",
+   "nwords": 8,
+   "text": "Who is at the door with the bags?",
+   "end": "?"
+  },
+  {
+   "id": "s-8fa01f01",
+   "key": "hi daddy.",
+   "kind": "sentence",
+   "nwords": 2,
+   "text": "Hi Daddy.",
+   "end": "."
+  },
+  {
+   "id": "s-9de9b552",
+   "key": "super!",
+   "kind": "sentence",
+   "nwords": 1,
+   "text": "Super!",
+   "end": "!"
+  },
+  {
+   "id": "s-77345139",
+   "key": "daddy takes five!",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "Daddy takes five!",
+   "end": "!"
+  },
+  {
+   "id": "s-c8dddccb",
+   "key": "what colour is muse's shirt?",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "What colour is muse's shirt?",
+   "end": "?"
+  },
+  {
+   "id": "s-7cb1b925",
+   "key": "how many bananas?",
+   "kind": "sentence",
+   "nwords": 3,
+   "text": "How many bananas?",
+   "end": "?"
+  },
+  {
+   "id": "s-1b2e7cc3",
+   "key": "say mummy is the best in a robot voice!",
+   "kind": "sentence",
+   "nwords": 9,
+   "text": "Say Mummy is the best in a robot voice!",
+   "end": "!"
+  },
+  {
+   "id": "s-bce2e14d",
+   "key": "the chain is off!",
+   "kind": "sentence",
+   "nwords": 4,
+   "text": "The chain is off!",
+   "end": "!"
+  },
+  {
+   "id": "s-f1e86598",
+   "key": "let's type i can type!",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Let's type I can type!",
+   "end": "!"
+  },
+  {
+   "id": "s-5d0c851c",
+   "key": "mummy is carrying too many.",
+   "kind": "sentence",
+   "nwords": 5,
+   "text": "Mummy is carrying too many.",
+   "end": "."
+  }
+ ]
+}
