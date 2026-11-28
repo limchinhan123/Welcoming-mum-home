@@ -24,7 +24,8 @@ function skillState(level: Level = 1) {
 
 function makePlayer(id: PlayerId, displayName: string): Player {
   const skills = {} as Player['skills'];
-  for (const skill of ALL_SKILLS) skills[skill] = skillState(1);
+  const start: Level = id === 'brandon' ? 2 : 1;
+  for (const skill of ALL_SKILLS) skills[skill] = skillState(start);
   return { id, displayName, active: true, skills, badges: [] };
 }
 
@@ -117,6 +118,10 @@ function normalizeSession(session: SessionState): SessionState | undefined {
   if (!session.locks || !Array.isArray(session.locks) || session.locks.length === 0)
     return undefined;
   if (session.lockIndex < 0 || session.lockIndex > session.locks.length) return undefined;
+  session.typeCounts ??= {};
+  session.flags.levelMoved ??= {};
+  session.flags.needsComfortCard ??= false;
+  session.flags.shapeServedThisLock ??= false;
   return session;
 }
 

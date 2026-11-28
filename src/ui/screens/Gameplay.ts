@@ -1,7 +1,7 @@
-import type { ChoiceQuestion, LockProgress, Mode, PlayerId, Question } from '../../game/types';
+import type { LockProgress, Mode, PlayerId, Question } from '../../game/types';
 import { STRINGS } from '../../content/strings.en';
-import { choiceCard, markHint, markTried } from '../cards/ChoiceCard';
-import { mathCard, turnsPad } from '../cards/MathCard';
+import { markChoice, paintHint } from '../cards/paint';
+import { mountQuestion } from '../cards/render';
 import { h } from '../h';
 
 const GLYPH: Record<string, string> = {
@@ -13,7 +13,9 @@ const GLYPH: Record<string, string> = {
 };
 
 export interface GameplayHandlers {
-  onChoice: (index: number, value: number) => void;
+  onChoice: (player: PlayerId, index: number, value: number | string) => void;
+  onLetter: (letter: string) => void;
+  onPiece: (pieceId: string) => void;
   onSubmit: () => void;
   onDigit: (d: string) => void;
   onReplay: () => void;
@@ -31,6 +33,10 @@ export class GameplayView {
   private readonly team: HTMLElement;
   private readonly teamSegs: HTMLElement;
   private mode: Mode = 'together';
+  private readonly hintState: Record<PlayerId, { step: 0 | 1 | 2 | 3; shimmer: boolean }> = {
+    rae: { step: 0, shimmer: false },
+    brandon: { step: 0, shimmer: false },
+  };
 
   constructor(private readonly handlers: GameplayHandlers) {
     this.root = h('div', { id: 'gameplay' });
@@ -92,6 +98,7 @@ export class GameplayView {
 
   showCard(player: PlayerId, question: Question | null, entry = ''): void {
     const lane = player === 'rae' ? this.rae : this.dad;
+    if (!entry) this.hintState[player] = { step: 0, shimmer: false };
     lane.classList.toggle('is-waiting', !question);
     lane.replaceChildren();
     if (!question) {
@@ -103,24 +110,10 @@ export class GameplayView {
       );
       return;
     }
-    if (player === 'rae' && question.input === 'choice') {
-      const card = choiceCard(question as ChoiceQuestion<number>, this.handlers.onChoice);
-      const replay = h('button', {
-        class: 'pill',
-        type: 'button',
-        text: '🔊',
-        'aria-label': STRINGS.replay,
-      });
-      replay.addEventListener('click', this.handlers.onReplay);
-      card.querySelector('.card-head')?.append(replay);
-      lane.append(card);
-      return;
-    }
-    const card = mathCard(question, entry, this.handlers.onSubmit);
-    if (this.mode === 'turns' && question.input === 'number') {
-      card.append(turnsPad(this.handlers.onDigit, this.handlers.onSubmit));
-    }
+    const card = mountQuestion(player, question, entry, this.mode, this.handlers);
     lane.append(card);
+    const hint = this.hintState[player];
+    if (hint.step > 0 || hint.shimmer) paintHint(card, hint.step, hint.shimmer);
   }
 
   setEntry(entry: string): void {
@@ -139,16 +132,15 @@ export class GameplayView {
     card.classList.add('wobble');
   }
 
-  tried(index: number): void {
-    const card = this.rae.querySelector('.card');
-    if (card) markTried(card as HTMLElement, index);
+  tried(player: PlayerId, index: number): void {
+    const card = (player === 'rae' ? this.rae : this.dad).querySelector('.card');
+    if (card) markChoice(card as HTMLElement, index);
   }
 
-  hint(player: PlayerId, step: 0 | 1 | 2 | 3): void {
+  hint(player: PlayerId, step: 0 | 1 | 2 | 3, shimmer = false): void {
+    this.hintState[player] = { step, shimmer };
     const card = (player === 'rae' ? this.rae : this.dad).querySelector('.card');
-    if (!card) return;
-    if (step >= 1 && player === 'rae') markHint(card as HTMLElement, step);
-    if (step === 0) card.classList.add('shimmer');
+    if (card) paintHint(card as HTMLElement, step, shimmer);
   }
 
   origin(player: PlayerId): { x: number; y: number } {

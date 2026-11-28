@@ -193,7 +193,12 @@ export interface SessionState {
     teamCardsDone: number;
     shapeServedThisLock: boolean;
     needsComfortCard: boolean;
+    /** A skill may move one level per session. */
+    levelMoved: Partial<Record<Skill, true>>;
+    lastRaeType?: QuestionType;
   };
+  /** Cards dealt this session, used by the deck quotas. */
+  typeCounts: Partial<Record<QuestionType, number>>;
   /** Team Turn fill, 0–10 (8 in solo). Runtime-persisted so a reload can resume the ring. */
   teamCharge: number;
 }

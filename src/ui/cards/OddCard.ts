@@ -1,2 +1,2 @@
-/** M3 odd-one-out card. */
-export const ODD_CARD_READY = false;
+/** Odd-one-out card. Drawn by mountQuestion in ./render.ts. */
+export const ODD_CARD_READY = true;

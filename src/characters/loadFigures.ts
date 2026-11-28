@@ -89,7 +89,7 @@ function finishMaterials(root: Object3D): void {
   });
 }
 
-/** Keep the TRELLIS albedo. A peach multiply plus ACES turns skin orange. */
+/** Keep the TRELLIS albedo. No colour multiply — warm lights were turning skin orange. */
 function naturalSkin(mat: Material): Material {
   const std = mat as MeshStandardMaterial;
   if (!std.isMeshStandardMaterial) return mat;
@@ -98,15 +98,14 @@ function naturalSkin(mat: Material): Material {
   const next = new MeshPhysicalMaterial({
     map,
     color: new Color('#ffffff'),
-    // Lift the albedo a little on its own so golden-hour light + ACES doesn't push
-    // skin to tan/orange and faces in shade stay readable.
+    // A small unlit copy of the albedo keeps shade from going brown without tinting it.
     emissive: new Color('#ffffff'),
     emissiveMap: map,
-    emissiveIntensity: 0.2,
-    roughness: 0.78,
+    emissiveIntensity: 0.06,
+    roughness: 0.82,
     metalness: 0,
-    sheen: 0.08,
-    sheenRoughness: 0.7,
+    sheen: 0.04,
+    sheenRoughness: 0.85,
     sheenColor: new Color('#fff8f4'),
     envMapIntensity: 0,
   });

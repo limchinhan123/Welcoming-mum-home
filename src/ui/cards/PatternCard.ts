@@ -1,2 +1,2 @@
-/** M3 pattern card. */
-export const PATTERN_CARD_READY = false;
+/** Pattern card. Drawn by mountQuestion in ./render.ts. */
+export const PATTERN_CARD_READY = true;

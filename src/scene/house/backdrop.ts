@@ -9,7 +9,6 @@ import {
   SphereGeometry,
 } from 'three';
 import { PALETTE, feltMat, markSrgb, stdMat } from '../materials';
-import { addBlossom } from '../props/plants';
 
 function skyTexture(): CanvasTexture {
   const c = document.createElement('canvas');
@@ -84,6 +83,17 @@ function cutout(kind: 'tree' | 'house' | 'blossom'): CanvasTexture {
   return tex;
 }
 
+const cardMats = new Map<string, MeshBasicMaterial>();
+
+function cardMaterial(kind: 'tree' | 'house' | 'blossom'): MeshBasicMaterial {
+  let mat = cardMats.get(kind);
+  if (!mat) {
+    mat = new MeshBasicMaterial({ map: cutout(kind), transparent: true, depthWrite: false });
+    cardMats.set(kind, mat);
+  }
+  return mat;
+}
+
 function card(
   parent: Group,
   kind: 'tree' | 'house' | 'blossom',
@@ -91,10 +101,17 @@ function card(
   z: number,
   s: number,
 ): void {
-  const mat = new MeshBasicMaterial({ map: cutout(kind), transparent: true, depthWrite: false });
-  const mesh = new Mesh(new PlaneGeometry(0.9 * s, 1.15 * s), mat);
+  const mesh = new Mesh(new PlaneGeometry(0.9 * s, 1.15 * s), cardMaterial(kind));
   mesh.position.set(x, 0.55 * s, z);
   parent.add(mesh);
+}
+
+/** Neighbour houses and trees. Parent these on the backdrop so they don't widen the camera box. */
+export function addGardenCards(parent: Group): void {
+  card(parent, 'house', 2.45, 0.15, 0.78);
+  card(parent, 'tree', 2.62, -0.55, 1.05);
+  card(parent, 'house', 0.85, -1.35, 0.62);
+  card(parent, 'tree', -2.05, -0.45, 1.05);
 }
 
 export function addBackdrop(parent: Group): void {
@@ -105,28 +122,21 @@ export function addBackdrop(parent: Group): void {
   sky.frustumCulled = false;
   parent.add(sky);
 
-  const yard = new Mesh(new CircleGeometry(6.2, 40), stdMat('#C5D6B0', 1));
+  const yard = new Mesh(new CircleGeometry(1.05, 24), stdMat('#C5D6B0', 1));
   yard.rotation.x = -Math.PI / 2;
-  yard.position.y = -0.24;
+  yard.position.set(1.65, -0.08, 0.72);
   yard.receiveShadow = true;
   parent.add(yard);
+  addGardenCards(parent);
 
-  const flower = new SphereGeometry(0.045, 6, 5);
+  const flower = new SphereGeometry(0.04, 6, 5);
   const pink = feltMat(PALETTE.blush);
   const white = feltMat(PALETTE.cream);
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 6; i++) {
     const m = new Mesh(flower, i % 2 ? pink : white);
-    m.position.set(-2 + (i % 5) * 1.3, -0.18, 2.4 + (i % 3) * 0.35);
+    m.position.set(1.85 + (i % 3) * 0.16, -0.05, 0.95 + (i % 2) * 0.14);
     parent.add(m);
   }
-
-  card(parent, 'tree', -6.4, -2.6, 1.7);
-  card(parent, 'tree', -5.1, -3.3, 1.3);
-  card(parent, 'house', 6.3, -2.4, 1.5);
-  card(parent, 'house', 5.2, -3.1, 1.1);
-  card(parent, 'tree', 4.6, 3.4, 1.5);
-  card(parent, 'house', 2.2, 3.8, 1.25);
-  addBlossom(parent, 3.15, 2.55);
 
   const cloudMat = new MeshBasicMaterial({ color: '#FFF6F0', transparent: true, opacity: 0.9 });
   for (const [x, y, z, s] of [

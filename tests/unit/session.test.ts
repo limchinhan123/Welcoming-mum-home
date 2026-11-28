@@ -103,6 +103,20 @@ describe('store flow', () => {
     expect(next.session?.locks[0]!.sparkles).toEqual(snap?.locks[0]!.sparkles);
   });
 
+  it('still grants a sparkle after three misses', () => {
+    const store = new Store(defaultSave(), 3);
+    store.boot();
+    store.finishLoading();
+    store.send('play');
+    store.confirmPlayers('solo', 'normal', true, 3);
+    store.answerWrong('rae');
+    store.answerWrong('rae');
+    store.answerWrong('rae');
+    expect(store.session?.locks[0]?.sparkles.some((spark) => spark.by === 'rae')).toBe(true);
+    expect(store.session?.lanes.rae.current?.type).toBe('count');
+    expect(store.session?.lanes.rae.current?.level).toBe(1);
+  });
+
   it('every opened lock contains a Rae sparkle', () => {
     const store = new Store(defaultSave(), 1);
     store.boot();

@@ -6,6 +6,7 @@ import {
   SRGBColorSpace,
   WebGLRenderer,
 } from 'three';
+import { LOOK } from './look';
 export class Stage {
   readonly renderer: WebGLRenderer;
   readonly scene = new Scene();
@@ -23,7 +24,7 @@ export class Stage {
     this.renderer.setClearColor('#F6C9B0');
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.92;
+    this.renderer.toneMappingExposure = LOOK.exposure;
     this.renderer.shadowMap.enabled = shadows;
     this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.camera = new PerspectiveCamera(28, 1, 0.08, 80);

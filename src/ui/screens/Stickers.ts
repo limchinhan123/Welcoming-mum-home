@@ -5,6 +5,7 @@ import { stickerArt } from '../icons';
 export function createStickers(actions: { onAgain: () => void; onDone: () => void }): {
   el: HTMLElement;
   setTotal: (n: number) => void;
+  setAwards: (rae: { title: string }[], brandon: { title: string }[], total: number) => void;
 } {
   const el = h('section', { class: 'screen center hidden', id: 'screen-stickers' });
   const panel = h('div', { class: 'felt-panel' });
@@ -30,10 +31,22 @@ export function createStickers(actions: { onAgain: () => void; onDone: () => voi
   actionsRow.append(again, done);
   panel.append(grid, total, actionsRow);
   el.append(panel);
+  const paint = (who: string, title: string, item: string) => {
+    grid.append(sticker(who, title, item));
+  };
   return {
     el,
     setTotal(n) {
       total.textContent = `${STRINGS.togetherSparkles} ${n} ${STRINGS.sparklesWord}`;
+    },
+    setAwards(rae, brandon, sparkles) {
+      const art = ['penguin', 'bunny', 'apple', 'strawberry', 'dumpling', 'pizza'];
+      grid.replaceChildren();
+      rae.forEach((badge, index) => paint('sticker-rae', badge.title, art[index % art.length]!));
+      brandon.forEach((badge, index) =>
+        paint('sticker-dad', badge.title, art[(index + 2) % art.length]!),
+      );
+      total.textContent = `${STRINGS.togetherSparkles} ${sparkles} ${STRINGS.sparklesWord}`;
     },
   };
 }

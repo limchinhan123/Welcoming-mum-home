@@ -1,7 +1,7 @@
 export { genCount } from './count';
 export { genAdd } from './add';
 export { genSub } from './sub';
-export { genBMath, brandonIntroCard } from './brandon';
+export { genBMath, genBOdd, genBFamily, genBDare, brandonIntroCard } from './brandon';
 export { genType } from './type';
 export { genShape } from './shape';
 export { genColour } from './colour';

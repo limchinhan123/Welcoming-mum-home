@@ -1,11 +1,11 @@
 import {
+  ACESFilmicToneMapping,
   Box3,
   Clock,
   Color,
   DirectionalLight,
   Group,
   HemisphereLight,
-  NeutralToneMapping,
   PerspectiveCamera,
   Scene,
   SRGBColorSpace,
@@ -15,6 +15,7 @@ import {
 import { Character, type FigureId } from '../characters/Character';
 import { loadFigureModels } from '../characters/loadFigures';
 import { STRINGS } from '../content/strings.en';
+import { LOOK } from '../scene/look';
 import { PALETTE } from '../scene/materials';
 import { contactBlob } from '../scene/props/kit';
 import { h } from '../ui/h';
@@ -31,16 +32,16 @@ export function startLab(): void {
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMapping = NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = LOOK.exposure;
   renderer.setClearColor(new Color(PALETTE.cream2));
   const scene = new Scene();
-  scene.add(new HemisphereLight('#FFF6F0', '#E7D9CE', 1.15));
-  const key = new DirectionalLight('#FFF8F4', 1.55);
-  key.position.set(2.2, 4.6, 3.4);
+  scene.add(new HemisphereLight(LOOK.hemiSky, LOOK.hemiGround, LOOK.hemi));
+  const key = new DirectionalLight(LOOK.key, LOOK.keyIntensity);
+  key.position.set(-5.2, 8.4, 6.4);
   scene.add(key);
-  const fill = new DirectionalLight('#F4E6DC', 0.32);
-  fill.position.set(-2.6, 2.2, 2.4);
+  const fill = new DirectionalLight(LOOK.fill, LOOK.fillIntensity);
+  fill.position.set(-0.6, 2.2, 5.4);
   scene.add(fill);
 
   const camera = new PerspectiveCamera(32, 1, 0.05, 40);

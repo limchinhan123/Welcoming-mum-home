@@ -65,7 +65,9 @@ export function createSession(
       teamCardsDone: 0,
       shapeServedThisLock: false,
       needsComfortCard: false,
+      levelMoved: {},
     },
+    typeCounts: {},
     teamCharge: 0,
   };
 }

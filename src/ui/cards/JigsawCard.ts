@@ -1,2 +1,2 @@
-/** M3 jigsaw card. */
-export const JIGSAW_CARD_READY = false;
+/** Jigsaw card. Drawn by mountQuestion in ./render.ts. */
+export const JIGSAW_CARD_READY = true;

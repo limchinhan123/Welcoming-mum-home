@@ -35,4 +35,32 @@
 - 15:56 SGT: M1.5 fix: drop the peach material multiply so TRELLIS skin stays a light peach under ACES.
 - 15:58 SGT: M1.5 fix: mobile overview zooms so the dollhouse fills the width above the sheet.
 - 16:11 SGT: M1.5 fix: door faces camera, bigger figures, natural skin. lint, unit 41, build, e2e 2/2 green.
-- 16:23 SGT: fix round done (6352485) + Forge tweaks (skin emissive lift, Steffi yaw for overview vs porthole, hide turn banner in porthole). Final checks: lint OK, unit 41/41, build OK, e2e 2/2, audit lock1 OK on both viewports, 0 console errors. Final shots shots/m15-*.png.
+- 16:23 SGT: fix round done (6352485) + Forge tweaks (skin emissive lift, Steffi yaw for overview vs porthole, hide turn banner in porthole). Final checks: lint OK, unit 41/41, build OK, e2e 2/2, audit lock1 OK on both viewports, 0 console errors. Final shots shots/m15-\*.png.
+
+# M2 (branch m2 from d85af9a)
+
+- 16:25 SGT: Created branch m2 (main tree) + worktree /workspace/forge/rae-door-game-m2art (branch m2-art). Parallel cursor rounds: game track (main, log /workspace/forge/m2*game.jsonl, E2E_PORT 4181) and art track (worktree, log /workspace/forge/m2_art.jsonl, E2E_PORT 4180). Briefs in /workspace/forge/briefs/m2*\*.md. Merge m2-art -> m2 after; ff master only after all checks.
+- 16:37 SGT: full-game audit script /workspace/forge/audit/m2-audit.mjs validated on d85af9a baseline: reaches STICKERS both viewports, 0 errors; baseline mobile 257 draw calls / 97.5k tris, 1.64 MB transferred; only count/add/sub/b_math served. (swiftshader fps not meaningful.)
+- 16:45 SGT: M2 game: generators for every Rae type plus Daddy odd/family/dare, deck variety, shape-lock, comfort, and adaptive levels.
+- 16:52 SGT: game track: bc80ce4 (generators/deck/adaptive), 0c58aaa (all cards + hint ladder). art track: 03c6bbd (compact cutaway shell), ba69908 (grocery bags).
+- 16:58 SGT: M2 game: cards play by click or keyboard, hint ladder still sparkles, door swing, Steffi walk-in, group hug, sticker page.
+- 17:01 SGT: game track done (8ba2fe1): agent reports lint/unit 54/build/e2e 4 green. Auditing.
+- 17:09 SGT: game-track audit (site-game, 8ba2fe1): full game to STICKERS on 1280x800 + 390x844, 0 console errors; types seen: count/add/sub/odd/type/shape/pattern/compare/jigsaw + b_math/b_odd/b_dare. Issues: celebration + stickers camera far too close (Steffi's head fills the frame, camera clips Brandon). Shots in /workspace/forge/audit/tmpshots/game-\*.
+- 17:14 SGT: resumed after interruption. art agent still active (3 commits + 11 dirty files, reworking layout/shell). Its 17:03 shot: roof hides the interior (needs open cutaway like scene.png). Waiting up to ~15 min, then merge.
+- 16:25 SGT: Created branch m2 (main tree) + worktree /workspace/forge/rae-door-game-m2art (branch m2-art). Parallel cursor rounds: game track (main, log /workspace/forge/m2*game.jsonl, E2E_PORT 4181) and art track (worktree, log /workspace/forge/m2_art.jsonl, E2E_PORT 4180). Briefs in /workspace/forge/briefs/m2*\*.md. Merge m2-art -> m2 after; ff master only after all checks.
+- 16:50 SGT: M2 art: compact cutaway shell — pitched sage roof, thick left wall, thin log plinth, filled living room and porch.
+- 16:54 SGT: M2 art: four overstuffed grocery bags at Steffi's feet with noodle, chawanmushi, pizza, dumplings, naruto, leek, and baguette.
+- 16:53 SGT: M2 art: strawberry icon (seeds + leaves) distinct from the apple; Muse decal; lab and game share ACES and neutral key/fill so skin stays the TRELLIS peach.
+- 17:24 SGT: stopped art agent at ~60 min (WIP committed on m2-art), merged into m2.
+- 17:27 SGT: merged build checks: tsc OK, unit 54/54, build OK. Launching M2 fix round (brief /workspace/forge/briefs/m2_fix.md, log /workspace/forge/m2_fix.jsonl): cutaway roof, real bags, hug/stickers camera.
+- 17:40 SGT: M2 fix: roof is a back cap plus a thin front eave, with rafters across the open room.
+- 17:44 SGT: M2 fix: grocery piles are bulging totes with handles, rims, and food sticking out.
+- 17:33 SGT: merged audit (mg): full game to STICKERS both viewports, 0 errors. Mobile perf: 93 draw calls (was 257) but 249k tris (was 97k) -> needs trimming. Load 1.71 MB. Mobile end panel clipped at left edge. Roof still hides interior; bags are boxes; hug/stickers cam too close.
+- 18:05 SGT: box restarted; committed m2_fix WIP (tsc OK, unit 56/56). Next: audit, tris, end panel.
+- 18:11 SGT: a1 audit (22498dc): cutaway now shows rafters + interior, bags read as bags with foods, celebration cam OK, end panel fine on desktop. Fixed: shingles were RoundedBox x hundreds (~300 tris each) -> BoxGeometry; Steffi moved right so she doesn't cover the locks; stickers panel max-width on mobile.
+
+- 2026-11-28 18:35 SGT: hug pass. Steffi leaves the bags on the porch (they hid the hug), Rae/Brandon gather without crossing behind her, no spin during the hug, everyone ends facing the camera. Hug camera centred on the family on mobile; celebration banner moved up top; stale turn tag and subtitle cleared. Mobile tris measured 114,860 / 123 calls (budget ~120k) after plain-box shingles. End panel fits 390 px. Audit now waits on game time (swiftshader runs the scene clock slowly).
+
+- 18:55 SGT: verification step 1 on 9ed4131: lint PASS, unit 56/56 PASS, build PASS, e2e 4/4 PASS. Step 2 (full play-through, both viewports) running; desktop shots already in shots/m2-final-desk-\*.
+
+- 19:00 SGT: verification step 2 on 9ed4131: full play-through to STICKERS PASS at 1280x800 and 390x844, 0 console errors (lab page also 0). Rae types seen: count/add/sub/odd/type/shape/pattern (+compare/jigsaw on mobile); Daddy: b_math/b_odd/b_dare. Mobile 123 draw calls / 114,860 tris (under the 120k target); load ~1.1-1.2 s local, 1.71 MB. Desktop perf sample is not meaningful under swiftshader (renderer.info reset by the composer). Shots: shots/m2-final-{desk,mobile}-{gameplay,door-open,walk-in,hug,state-stickers,final,...}.png. Step 3: no blockers found.

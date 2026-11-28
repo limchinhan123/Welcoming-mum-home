@@ -1,5 +1,6 @@
 import { Box3, PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import { DOOR, DOOR_SCALE } from './house/layout';
 
 export type ShotName =
   | 'overview'
@@ -7,7 +8,8 @@ export type ShotName =
   | 'porthole'
   | 'titleOrbit'
   | 'porchWide'
-  | 'portraitMobile';
+  | 'portraitMobile'
+  | 'hug';
 
 interface Shot {
   pos: [number, number, number];
@@ -15,17 +17,51 @@ interface Shot {
   fov: number;
 }
 
+/** In front of the scaled door, off the porch side so the lens misses Steffi. */
+function doorCloseShot(): Shot {
+  const faceX = Math.sin(DOOR.rotY);
+  const faceZ = Math.cos(DOOR.rotY);
+  const sideX = -faceZ;
+  const sideZ = faceX;
+  const dist = 2.35;
+  const y = 0.95 * DOOR_SCALE + 0.2;
+  return {
+    pos: [DOOR.x + faceX * dist + sideX * 0.7, y + 0.22, DOOR.z + faceZ * dist + sideZ * 0.7],
+    target: [DOOR.x - 0.02, y, DOOR.z],
+    fov: 30,
+  };
+}
+
+/**
+ * Entry hug. 2.5–3.5 m in front of the doorway, far enough that the near
+ * plane cannot meet a character (they gather around z ≈ 0.5).
+ */
+export function hugViewpoint(narrow: boolean): { pos: Vector3; target: Vector3; fov: number } {
+  const faceX = Math.sin(DOOR.rotY);
+  const faceZ = Math.cos(DOOR.rotY);
+  const dist = narrow ? 3.3 : 3.35;
+  // Narrow screens centre on the family; the door still fits at the right.
+  const target = new Vector3(narrow ? 0.12 : 0.42, 0.95, 0.7);
+  const pos = new Vector3(
+    target.x + faceX * dist - 0.15,
+    narrow ? 1.55 : 1.62,
+    target.z + faceZ * dist,
+  );
+  return { pos, target, fov: narrow ? 78 : 46 };
+}
+
 const SHOTS: Record<ShotName, Shot> = {
   overview: { pos: [3.85, 4.55, 4.35], target: [0.15, 1.05, -0.15], fov: 42 },
-  doorClose: { pos: [0.72, 1.38, 2.62], target: [1.48, 1.08, 0.08], fov: 30 },
+  doorClose: doorCloseShot(),
   porthole: { pos: [0, 1.2, 0], target: [1, 0.8, 0], fov: 28 },
   titleOrbit: { pos: [3.7, 4.7, 4.5], target: [0.15, 1.1, -0.12], fov: 42 },
   porchWide: { pos: [3.6, 4.2, 4.15], target: [0.3, 1.0, -0.05], fov: 40 },
   portraitMobile: { pos: [3.55, 5.15, 4.85], target: [0.2, 1.25, -0.1], fov: 56 },
+  hug: { pos: [0.2, 1.38, 3.6], target: [0.48, 0.78, 0.58], fov: 34 },
 };
 
-/** ~32° down, a little left of straight-on, so the porch sits on the right. */
-const ELEVATION = (32 * Math.PI) / 180;
+/** ~20° down, under the front eave, so the lens looks into the open room. */
+const ELEVATION = (20 * Math.PI) / 180;
 const AZIMUTH = (26 * Math.PI) / 180;
 
 export interface FrameLimits {
@@ -64,10 +100,10 @@ const corner = new Vector3();
 export function frameLimits(narrow: boolean, dock: 'left' | 'both'): FrameLimits {
   // Portrait sheet is the bottom ~40vh. Let the dollhouse run a little past the
   // screen edges so the house itself, not the empty floor margin, fills ~90% width.
-  if (narrow) return { x0: -1.12, x1: 1.12, y0: -0.22, y1: 0.9 };
+  if (narrow) return { x0: -1.16, x1: 1.16, y0: -0.16, y1: 0.94 };
   // Desktop cards sit on the floor. Plinth stays low so they cover boards, not walls.
-  if (dock === 'both') return { x0: -0.9, x1: 0.9, y0: -0.78, y1: 0.84 };
-  return { x0: -0.92, x1: 0.92, y0: -0.9, y1: 0.84 };
+  if (dock === 'both') return { x0: -0.96, x1: 0.96, y0: -0.86, y1: 0.9 };
+  return { x0: -0.98, x1: 0.98, y0: -0.96, y1: 0.92 };
 }
 
 /** Place a camera so `box` lands inside `frameLimits` at a 3/4 high angle. */
@@ -198,7 +234,7 @@ export class CameraDirector {
   set(shot: ShotName): void {
     this.shot = shot;
     const spec = this.resolve();
-    const cut = shot === 'porthole' || shot === 'doorClose' || this.reduced;
+    const cut = shot === 'porthole' || shot === 'doorClose' || shot === 'hug' || this.reduced;
     if (cut) {
       this.camera.position.copy(spec.pos);
       this.aim.copy(spec.target);
@@ -236,17 +272,18 @@ export class CameraDirector {
       this.narrow && (this.shot === 'overview' || this.shot === 'titleOrbit')
         ? 'portraitMobile'
         : this.shot;
+    if (name === 'hug') return hugViewpoint(this.narrow);
     if (name === 'porthole' && this.anchors.porthole && this.anchors.steffi) {
       this.anchors.porthole.getWorldPosition(hole);
       this.anchors.porthole.getWorldQuaternion(quat);
       outward.set(0, 0, 1).applyQuaternion(quat);
       this.anchors.steffi.getWorldPosition(mum);
       // Just inside the round opening. Further back, the door slab covers the glass.
-      const pos = hole.clone().addScaledVector(outward, -0.1);
+      const pos = hole.clone().addScaledVector(outward, -0.2);
       const aim = mum.clone();
-      // Higher aim so the taller figure's head and the bags stay inside the round mask.
-      aim.y += this.narrow ? 0.7 : 0.78;
-      return { pos, target: aim, fov: this.narrow ? 112 : 98 };
+      // Head height, so the round window shows her face, shoulders, and bag tops.
+      aim.y += this.narrow ? 1.02 : 1.12;
+      return { pos, target: aim, fov: this.narrow ? 64 : 52 };
     }
     const framed =
       name === 'overview' ||

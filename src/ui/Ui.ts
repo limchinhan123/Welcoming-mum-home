@@ -119,6 +119,7 @@ export class Ui {
     if (state !== 'TEAM_TURN') this.play.hideTeam();
     this.pause.classList.toggle('hidden', state !== 'PAUSED');
     document.body.classList.toggle('shot-porthole', state === 'STEFFI_BEAT');
+    document.body.classList.toggle('celebrating', state === 'CELEBRATION');
     if (state === 'CELEBRATION') this.screens.CELEBRATION?.classList.remove('hidden');
   }
 
@@ -146,12 +147,12 @@ export class Ui {
     this.play.wobble(player);
   }
 
-  tried(index: number): void {
-    this.play.tried(index);
+  tried(player: PlayerId, index: number): void {
+    this.play.tried(player, index);
   }
 
   hint(player: PlayerId, step: 0 | 1 | 2 | 3, shimmer: boolean): void {
-    this.play.hint(player, shimmer && step === 0 ? 0 : step);
+    this.play.hint(player, step, shimmer && step === 0);
   }
 
   subtitle(text: string, speaker?: string): void {
@@ -165,6 +166,10 @@ export class Ui {
 
   sparkleTotal(n: number): void {
     this.stickers.setTotal(n);
+  }
+
+  awards(rae: { title: string }[], brandon: { title: string }[], total: number): void {
+    this.stickers.setAwards(rae, brandon, total);
   }
 
   origin(player: PlayerId): { x: number; y: number } {

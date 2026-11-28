@@ -1,6 +1,7 @@
 import type { Scene } from 'three';
 import { DirectionalLight, HemisphereLight, PointLight } from 'three';
 import type { GlowSpots } from './house/build';
+import { LOOK } from './look';
 
 export interface Lights {
   sun: DirectionalLight;
@@ -14,22 +15,22 @@ export function addLights(
   shadows: boolean,
   mapSize: number,
 ): Lights {
-  const hemi = new HemisphereLight('#FFF1E4', '#D9C4B0', 0.72);
+  const hemi = new HemisphereLight(LOOK.hemiSky, LOOK.hemiGround, LOOK.hemi);
   scene.add(hemi);
 
-  const sun = new DirectionalLight('#FFE7C8', 1.85);
+  const sun = new DirectionalLight(LOOK.key, LOOK.keyIntensity);
   sun.position.set(-5.2, 8.4, 6.4);
   sun.target.position.set(0.4, 0.7, 0.15);
   scene.add(sun.target);
   sun.castShadow = shadows;
   if (shadows) {
     sun.shadow.mapSize.set(mapSize, mapSize);
-    sun.shadow.camera.near = 2;
-    sun.shadow.camera.far = 18;
-    sun.shadow.camera.left = -5.2;
-    sun.shadow.camera.right = 5.2;
-    sun.shadow.camera.top = 4.2;
-    sun.shadow.camera.bottom = -3.6;
+    sun.shadow.camera.near = 1.5;
+    sun.shadow.camera.far = 16;
+    sun.shadow.camera.left = -3.4;
+    sun.shadow.camera.right = 3.8;
+    sun.shadow.camera.top = 3.2;
+    sun.shadow.camera.bottom = -2.4;
     sun.shadow.bias = -0.00035;
     sun.shadow.normalBias = 0.035;
     sun.shadow.radius = 2;
@@ -45,8 +46,8 @@ export function addLights(
   lamp.position.set(glows.lamp[0], glows.lamp[1], glows.lamp[2]);
   scene.add(lamp);
 
-  const pendant = new PointLight('#FFE7C4', 1.1, 4.5, 2);
-  pendant.position.set(-2.4, 2.0, -0.35);
+  const pendant = new PointLight('#FFE7C4', 1.1, 3.2, 2);
+  pendant.position.set(glows.pendant[0], glows.pendant[1], glows.pendant[2]);
   scene.add(pendant);
 
   const porch = new PointLight('#FFD7A4', 2.2, 5.5, 2);
@@ -65,7 +66,7 @@ export function addLights(
   porchFill.position.set(2.1, 1.35, 0.95);
   scene.add(porchFill);
 
-  const faceFill = new DirectionalLight('#F4EBE3', 0.48);
+  const faceFill = new DirectionalLight(LOOK.fill, LOOK.fillIntensity);
   faceFill.position.set(-0.6, 2.2, 5.4);
   scene.add(faceFill);
 

@@ -8,11 +8,13 @@ import { floatHearts } from '../fx/hearts';
 import { tickTweens } from '../fx/motion';
 import { puff } from '../fx/particles-dom';
 import { flySparkle, tickFlights } from '../fx/sparkleFlight';
+import { pickBadges } from '../game/badges';
 import { teamSegments } from '../game/session';
 import type { PlayerId } from '../game/types';
 import { InputRouter, type InputIntent } from '../input/InputRouter';
 import { addLights } from '../scene/lighting';
 import { CameraDirector } from '../scene/CameraDirector';
+import { DoorChoreo } from '../scene/choreo';
 import { buildHouse, steffiBeatPose } from '../scene/house/build';
 import { PostFx, wantsPost } from '../scene/postfx';
 import { Stage, webglAvailable } from '../scene/Stage';
@@ -56,8 +58,10 @@ export function startApp(): void {
 
   let entry = '';
   let triedIndex = -1;
+  let triedPlayer: PlayerId = 'rae';
   let enterHeld = false;
   let enterAcc = 0;
+  let helperAcc = 0;
   let phaseTimer = 0;
   let phase: StateName | null = null;
   let playCount = 0;
@@ -81,9 +85,16 @@ export function startApp(): void {
         ui.setMode(picked);
       },
       onSkip: () => store.finishIntro(),
-      onChoice: (index, value) => {
+      onChoice: (player, index, value) => {
         triedIndex = index;
-        store.submitChoice('rae', value);
+        triedPlayer = player;
+        store.submitChoice(player, value);
+      },
+      onLetter: (letter) => {
+        store.submitLetter('rae', letter);
+      },
+      onPiece: (pieceId) => {
+        store.placePiece('rae', pieceId);
       },
       onSubmit: () => submitEntry(),
       onDigit: (d) => pushDigit(d),
@@ -115,6 +126,15 @@ export function startApp(): void {
   director.reduced = reduced;
   director.cardDock = mode === 'together' ? 'both' : 'left';
   const house = buildHouse(stage.scene);
+  const choreo = new DoorChoreo({
+    door: house.door,
+    rae: house.rae,
+    brandon: house.brandon,
+    steffi: house.steffi,
+    diorama: house.diorama,
+  });
+  choreo.fast = fast;
+  choreo.reduced = reduced;
   director.setFrame(house.bounds);
   addLights(stage.scene, house.glows, shadows, tier === 'high' ? 2048 : 1024);
   const bootSize = stage.resize();
@@ -212,6 +232,7 @@ export function startApp(): void {
         event.state === 'STICKER_BOOK'
       ) {
         director.set('titleOrbit');
+        if (event.state !== 'STICKER_BOOK') choreo.restore();
       }
       if (event.state === 'PLAYING') {
         director.set(window.innerWidth < 1024 ? 'portraitMobile' : 'overview');
@@ -242,18 +263,32 @@ export function startApp(): void {
         phaseTimer = fast ? 0.25 : 3.2;
       }
       if (event.state === 'CELEBRATION') {
-        director.set('overview');
-        house.celebrate(true);
-        burstConfetti(ui.fx, reduced ? 18 : 70);
+        director.set('hug');
+        choreo.beginEntry();
+        ui.subtitle(STRINGS.steffi[4] ?? STRINGS.celebrate, 'steffi');
+        burstConfetti(ui.fx, reduced ? 18 : 80);
         floatHearts(ui.fx);
         phase = 'CELEBRATION';
-        phaseTimer = fast ? 0.45 : 4.2;
+        phaseTimer = fast ? 0.75 : 12;
       }
       if (event.state === 'STICKERS') {
-        director.set('overview');
-        const stats = store.save.session?.stats.sparklesBy;
-        const total = (stats?.rae ?? 0) + (stats?.brandon ?? 0) + (stats?.team ?? 0);
-        ui.sparkleTotal(total);
+        director.set('hug');
+        const stats = store.save.session?.stats;
+        const total =
+          (stats?.sparklesBy.rae ?? 0) +
+          (stats?.sparklesBy.brandon ?? 0) +
+          (stats?.sparklesBy.team ?? 0);
+        const awards = pickBadges(stats);
+        ui.awards(awards.rae, awards.brandon, total);
+        for (const badge of awards.rae) {
+          if (!store.save.players.rae.badges.includes(badge.id))
+            store.save.players.rae.badges.push(badge.id);
+        }
+        for (const badge of awards.brandon) {
+          if (!store.save.players.brandon.badges.includes(badge.id)) {
+            store.save.players.brandon.badges.push(badge.id);
+          }
+        }
       }
       if (event.state === 'PLAYING') refresh();
     }
@@ -265,8 +300,12 @@ export function startApp(): void {
     if (event.type === 'say') speak(event.text, event.speaker);
     if (event.type === 'answered' && !event.correct) {
       ui.wobble(event.player);
-      if (event.player === 'rae' && triedIndex >= 0) ui.tried(triedIndex);
+      if (triedIndex >= 0) ui.tried(triedPlayer, triedIndex);
       audio.chime(1);
+    }
+    if (event.type === 'cardProgress') {
+      entry = event.entry;
+      ui.showCard(event.player, store.session?.lanes[event.player].current ?? null, entry);
     }
     if (event.type === 'answered' && event.correct) {
       audio.chime(event.player === 'rae' ? 4 : 2);
@@ -297,7 +336,7 @@ export function startApp(): void {
     }
     if (event.type === 'jarred') ui.subtitle('Daddy saved a sparkle');
     if (event.type === 'lockOpened' && store.session) {
-      house.door.pop(event.lockId);
+      if (event.lockId !== 'knob') choreo.pop(event.lockId);
       ui.setRibbon(store.session.locks, store.session.lockIndex);
       if (event.lockId === 'chain') house.brandon.play('cheer', 1);
       if (event.lockId === 'bottomBolt') house.rae.play('cheer', 1);
@@ -386,6 +425,9 @@ export function startApp(): void {
       if (intent.kind === 'submit' && intent.value === 'up') enterHeld = false;
       return;
     }
+    if (intent.kind === 'letter' && typeof intent.value === 'string') {
+      store.submitLetter('rae', intent.value);
+    }
     if (intent.kind === 'digit' && typeof intent.value === 'string') pushDigit(intent.value);
     if (intent.kind === 'backspace') {
       entry = entry.slice(0, -1);
@@ -424,8 +466,18 @@ export function startApp(): void {
         store.chargeTeam(1);
       }
     }
+    const teamMode = store.session?.mode;
+    if (store.fsm.state === 'TEAM_TURN' && (teamMode === 'solo' || teamMode === 'turns')) {
+      helperAcc += dt;
+      const step = fast ? 0.08 : 0.42;
+      while (helperAcc >= step) {
+        helperAcc -= step;
+        store.chargeTeam(1);
+      }
+    }
     store.pollHints();
     house.tick(t, dt);
+    choreo.tick(dt);
     director.tick(dt);
     tickTweens(performance.now());
     tickFlights(performance.now());
@@ -468,13 +520,40 @@ export function startApp(): void {
       },
     });
     Object.assign(window, {
-      __dbg: () => ({
-        shot: director.currentShot,
-        pos: stage.camera.position.toArray(),
-        aim: director.aim.toArray(),
-        fov: stage.camera.fov,
-        steffi: house.steffi.rig.root.position.toArray(),
-      }),
+      __dbg: () => {
+        const heightOf = (root: Object3D, height: number) => {
+          root.getWorldPosition(projectVec);
+          const x = projectVec.x;
+          const y = projectVec.y;
+          const z = projectVec.z;
+          projectVec.set(x, y, z).project(stage.camera);
+          const feet = (-projectVec.y * 0.5 + 0.5) * window.innerHeight;
+          projectVec.set(x, y + height, z).project(stage.camera);
+          const head = (-projectVec.y * 0.5 + 0.5) * window.innerHeight;
+          return Math.abs(feet - head);
+        };
+        const cam = stage.camera.position;
+        const gap = (root: Object3D) => {
+          root.getWorldPosition(projectVec);
+          return cam.distanceTo(projectVec);
+        };
+        return {
+          shot: director.currentShot,
+          pos: cam.toArray(),
+          aim: director.aim.toArray(),
+          fov: stage.camera.fov,
+          near: stage.camera.near,
+          brandonPx: heightOf(house.brandon.rig.root, house.brandon.height),
+          gaps: {
+            brandon: gap(house.brandon.rig.root),
+            rae: gap(house.rae.rig.root),
+            steffi: gap(house.steffi.rig.root),
+          },
+          steffi: house.steffi.rig.root.position.toArray(),
+          yaws: [house.rae, house.brandon, house.steffi].map((c) => c.rig.root.rotation.y),
+          rae: house.rae.rig.root.position.toArray(),
+        };
+      },
     });
   }
 

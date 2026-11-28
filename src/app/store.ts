@@ -1,5 +1,7 @@
 import { STRINGS, nudgeLine, praiseLine } from '../content/strings.en';
+import { noteAnswer } from '../game/adaptive';
 import { nextQuestion } from '../game/deck';
+import { applyTypeKey, filledPrefix } from '../game/typing';
 import { HintLadder } from '../game/hints';
 import { mulberry32 } from '../game/rng';
 import {
@@ -34,7 +36,8 @@ export type GameEvent =
   | { type: 'teamCharge'; value: number; needed: number }
   | { type: 'sessionComplete' }
   | { type: 'persist'; immediate: boolean }
-  | { type: 'say'; text: string; speaker?: string };
+  | { type: 'say'; text: string; speaker?: string }
+  | { type: 'cardProgress'; player: PlayerId; entry: string };
 
 type Listener = (event: GameEvent) => void;
 
@@ -49,6 +52,8 @@ export class Store {
   };
   private readonly listeners = new Set<Listener>();
   private praiseSalt = 0;
+  private typedLetters = 0;
+  private placed: string[] = [];
 
   constructor(save: SaveFile, seed: number) {
     this.save = save;
@@ -188,7 +193,15 @@ export class Store {
   pollHints(now = Date.now()): void {
     if (this.fsm.state !== 'PLAYING' || !this.session) return;
     for (const player of ['rae', 'brandon'] as const) {
-      if (!this.session.lanes[player].current) continue;
+      const pending = this.session.lanes[player].current;
+      if (!pending) continue;
+      if (pending.input === 'confirm' && pending.autoConfirmMs > 0) {
+        const shown = this.session.lanes[player].shownAt;
+        if (now - shown >= pending.autoConfirmMs) {
+          this.resolve(player, true, now);
+          continue;
+        }
+      }
       const snap = this.ladders[player].poll(now);
       this.session.lanes[player].hintStep = snap.step;
       this.session.lanes[player].attempts = this.ladders[player].attempts;
@@ -279,6 +292,10 @@ export class Store {
     lane.attempts = 0;
     lane.shownAt = now;
     this.ladders[player].reset(now);
+    if (player === 'rae') {
+      this.typedLetters = 0;
+      this.placed = [];
+    }
     session.cardsServed += 1;
     if (player === 'rae') session.round += 1;
     session.keyboardOwner = question.input === 'type' ? 'rae' : 'brandon';
@@ -286,8 +303,10 @@ export class Store {
     this.save.history.recentHashes = this.save.history.recentHashes.slice(-200);
     if (question.visual.kind === 'objects') {
       this.save.history.recentTargets.push(question.visual.item);
-      this.save.history.recentTargets = this.save.history.recentTargets.slice(-48);
+    } else if (question.input === 'type') {
+      this.save.history.recentTargets.push(question.target);
     }
+    this.save.history.recentTargets = this.save.history.recentTargets.slice(-48);
     this.emit({ type: 'cardPresented', player, question });
     this.emit({
       type: 'say',
@@ -315,11 +334,61 @@ export class Store {
       this.emit({ type: 'nudge', player, text: nudgeLine(snap.attempts) });
       this.emit({ type: 'say', text: nudgeLine(snap.attempts), speaker: 'narrator' });
       if (snap.changed) this.emit({ type: 'hint', player, step: snap.step, shimmer: snap.shimmer });
+      if (snap.step >= 3) {
+        this.finish(player, question, now);
+        return;
+      }
       this.emit({ type: 'persist', immediate: false });
       return;
     }
 
-    const scoring = question.input !== 'confirm';
+    this.finish(player, question, now);
+  }
+
+  submitLetter(player: PlayerId, key: string): void {
+    const question = this.session?.lanes[player].current;
+    if (!question || question.input !== 'type' || this.fsm.state !== 'PLAYING') return;
+    const result = applyTypeKey(question.target, this.typedLetters, key);
+    if (!result.accepted) {
+      this.resolve(player, false);
+      return;
+    }
+    this.typedLetters = result.typedLetters;
+    this.ladders[player].activity();
+    if (result.done) {
+      this.resolve(player, true);
+      return;
+    }
+    this.emit({
+      type: 'cardProgress',
+      player,
+      entry: filledPrefix(question.target, this.typedLetters),
+    });
+  }
+
+  placePiece(player: PlayerId, pieceId: string): void {
+    const question = this.session?.lanes[player].current;
+    if (!question || question.input !== 'drag' || this.fsm.state !== 'PLAYING') return;
+    if (this.placed.includes(pieceId)) return;
+    const fits = Object.values(question.solution).includes(pieceId);
+    if (!fits) {
+      this.resolve(player, false);
+      return;
+    }
+    this.placed.push(pieceId);
+    this.ladders[player].activity();
+    if (this.placed.length >= Object.keys(question.solution).length) {
+      this.resolve(player, true);
+      return;
+    }
+    this.emit({ type: 'cardProgress', player, entry: this.placed.join(',') });
+  }
+
+  private finish(player: PlayerId, question: Question, now: number): void {
+    const session = this.session;
+    if (!session) return;
+    const lane = session.lanes[player];
+    const scoring = question.input !== 'confirm' || question.type === 'b_dare';
     lane.current = undefined;
     lane.hintStep = 0;
     lane.attempts = 0;
@@ -337,6 +406,9 @@ export class Store {
       at: now,
     });
     this.save.history.answers = this.save.history.answers.slice(-300);
+    const record = this.save.history.answers[this.save.history.answers.length - 1]!;
+    noteAnswer(this.save, session, question, record.firstTry, record.hintsUsed, record.ms);
+    if (question.type === 'b_dare') session.stats.daresDone += 1;
     const skillCount = session.stats.correctBySkill[question.skill] ?? 0;
     session.stats.correctBySkill[question.skill] = skillCount + 1;
     this.emit({ type: 'answered', player, correct: true, question });

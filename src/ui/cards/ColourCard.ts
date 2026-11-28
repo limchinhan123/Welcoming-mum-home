@@ -1,2 +1,2 @@
-/** M3 colour card. */
-export const COLOUR_CARD_READY = false;
+/** Colour card. Drawn by mountQuestion in ./render.ts. */
+export const COLOUR_CARD_READY = true;

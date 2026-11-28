@@ -12,6 +12,8 @@ refs/
 shots/
 screenshots/
 plan_parts/
+briefs/
+logs/
 BRIEF_INPUT.md
 PLAN.md
 BRIEF_FOR_CURSOR.md

@@ -1,2 +1,2 @@
-/** M3 compare card. */
-export const COMPARE_CARD_READY = false;
+/** Compare card. Drawn by mountQuestion in ./render.ts. */
+export const COMPARE_CARD_READY = true;

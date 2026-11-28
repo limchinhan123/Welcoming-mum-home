@@ -1,5 +1,18 @@
 # Changelog
 
+## M2 — Full deck, team turn, door, group hug
+
+Rae's lane now deals every question that already had a generator shape: count, add, take-away under 10, typing, shapes, colours, patterns, odd-one-out, compare, first letters, and a tap-together jigsaw. Daddy gets quick maths plus odd-one-out, family trivia, and dares that Rae judges. The deck varies the types, keeps a shape card on the shape lock, and eases off with a comfort card after a struggle. Levels climb after three quick first tries and step down after two helped ones, once per skill in a session.
+
+A miss only wobbles. The third miss, or Muse holding hands, still flies a sparkle. There is no red mark and no buzzer. When the knob is full, Rae taps and Daddy holds Enter (in solo or taking-turns, Daddy's helper fills along with her). The door swings, Steffi hop-walks in with the bags, sets them down, and the family hugs under hearts and confetti. The sticker page then gives both players at least two badges, with Play again and All done. The only number is the team sparkle total.
+
+### Known gaps
+
+- High-fives, Muse Magic, the doorbell song, and silly hats are still ahead.
+- Typing uses the on-screen letter strip and the real keyboard. There are no pre-rendered letter voice clips yet, so the line is spoken by the device voice.
+- Steffi's walk uses the whole figure. The grocery totes near her feet come along if they are still beside her when the door opens.
+- Together mode still deals one card at a time so Rae keeps the pace. The lanes are not on screen simultaneously.
+
 ## M1.5 r3 — Framing, porch, porthole, TRELLIS characters
 
 The overview sits back at a 32° three-quarter angle and fits the whole diorama — plinth, living room, door, porch, and a little sky — into the space beside the cards on desktop and into the top of the screen on a phone. Steffi stands outside on the porch, about 0.6 m from the door, turned so both the overview and the round window see her face, with two grocery totes at her feet. The porthole camera sits inside the round window (the door panel has a hole, the glass is a faint tint) and looks out at her head, shoulders, bag tops, the porch lantern, and the evening garden. The wall sconce is a warm glow instead of a white bloom, and a soft peach fill keeps faces out of shadow.
@@ -83,6 +96,7 @@ Screenshots: `screenshots/m1-title.png`, `screenshots/m1-play.png`, `screenshots
 Vite, TypeScript, three.js, Vitest, Playwright, ESLint, and Prettier. Cream stage, self-hosted Fredoka and Andika, noindex headers, and a sample unit test. The game chunk plus three.js is about 160 KB gzipped, under the 250 KB note for this milestone.
 
 ## M1.5 Forge audit fixes
+
 - Fixed ghost trails: postprocessing's EffectComposer disables renderer.autoClear, so N8AO's beauty target accumulated frames. autoClear is now on around the AO render.
 - TRELLIS skin: dropped the warm tint, added a small albedo emissive lift so golden-hour light and ACES don't push skin orange.
 - Steffi faces the overview camera at 3/4 and turns to the window for the porthole beat.

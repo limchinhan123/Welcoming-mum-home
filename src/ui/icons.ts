@@ -115,16 +115,46 @@ export function itemIcon(item: string): SVGElement {
       ink(el('circle', { cx: '32', cy: '26', r: '14', fill: PALETTE.sage })),
       el('rect', { x: '28', y: '36', width: '8', height: '16', rx: '3', fill: PALETTE.sageDark }),
     );
+  } else if (item === 'apple') {
+    add(
+      ink(el('circle', { cx: '32', cy: '36', r: '15', fill: '#E15B55' })),
+      el('rect', { x: '30.2', y: '14', width: '3.6', height: '10', rx: '1.6', fill: '#6A4632' }),
+      el('ellipse', {
+        cx: '42',
+        cy: '18',
+        rx: '8',
+        ry: '3.4',
+        fill: '#6E9A62',
+        transform: 'rotate(-32 42 18)',
+      }),
+    );
+  } else if (item === 'strawberry') {
+    add(
+      ink(
+        el('path', {
+          d: 'M32 20c9 7 16 16 15 28-1 8-7 12-15 12s-14-4-15-12C16 36 23 27 32 20z',
+          fill: '#E23B45',
+        }),
+      ),
+      el('path', { d: 'M32 22c-1-8-11-12-16-7 5 1 11 5 16 7z', fill: '#3E8F50' }),
+      el('path', { d: 'M32 22c1-8 11-12 16-7-5 1-11 5-16 7z', fill: '#3E8F50' }),
+      el('path', { d: 'M32 20c1-7 5-11 3-14-5 2-4 10-3 14z', fill: '#2C7540' }),
+    );
+    for (const [cx, cy] of [
+      ['26', '34'],
+      ['36', '32'],
+      ['31', '42'],
+      ['24', '46'],
+      ['39', '44'],
+      ['32', '52'],
+    ] as const) {
+      add(el('ellipse', { cx, cy, rx: '1.5', ry: '2.1', fill: '#F6E7A8' }));
+    }
   } else {
-    const fill =
-      item === 'apple' || item === 'strawberry' || item === 'tomato'
-        ? PALETTE.strawberry
-        : item === 'orange'
-          ? PALETTE.wood
-          : PALETTE.blush;
+    const fill = item === 'tomato' ? '#E15B55' : item === 'orange' ? PALETTE.wood : PALETTE.blush;
     add(ink(el('ellipse', { cx: '32', cy: '36', rx: '16', ry: '18', fill })));
-    if (item === 'apple' || item === 'strawberry' || item === 'tomato') {
-      add(el('ellipse', { cx: '40', cy: '16', rx: '8', ry: '5', fill: PALETTE.sage }));
+    if (item === 'tomato') {
+      add(el('path', { d: 'M32 16c-6-6-12-4-14 0 6 1 10 2 14 0z', fill: PALETTE.sage }));
     }
   }
   return svg;

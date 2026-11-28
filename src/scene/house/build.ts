@@ -4,17 +4,20 @@ import { Character } from '../../characters/Character';
 import { cheerFor, steffiPoseForLock } from '../../characters/director';
 import { loadFigureModels } from '../../characters/loadFigures';
 import { buildBird } from '../../characters/presets/bird';
-import { PALETTE, woodMaterial } from '../materials';
-import { addBox, contactBlob } from '../props/kit';
+import { mergeByMaterial } from '../merge';
+import { addGroceryPile } from '../props/groceries';
+import { contactBlob } from '../props/kit';
 import { addBackdrop } from './backdrop';
 import { buildDoor, type DoorRig } from './door';
 import { addEntryway } from './entryway';
-import { DOOR } from './layout';
+import { CAM_HINT, DOOR, DOOR_SCALE } from './layout';
 import { addPorch } from './porch';
 import { addLivingRoom } from './room-living';
+import { addShell } from './shell';
 
 export interface GlowSpots {
   lamp: [number, number, number];
+  pendant: [number, number, number];
   lantern: [number, number, number];
   sconce: [number, number, number];
   window: [number, number, number];
@@ -47,34 +50,37 @@ export function buildHouse(scene: Scene): House {
   diorama.name = 'diorama';
   root.add(diorama);
 
-  addBox(diorama, 8.8, 0.36, 4.7, PALETTE.woodDark, 0.05, -0.18, 0.12, {
-    receive: true,
-    cast: true,
-    mat: woodMaterial(),
-  });
+  const staticRoot = new Group();
+  staticRoot.name = 'static-house';
+  diorama.add(staticRoot);
+  addShell(staticRoot);
 
-  addBackdrop(root);
-  const living = addLivingRoom(diorama);
-  const entry = addEntryway(diorama);
+  const backdrop = new Group();
+  backdrop.name = 'backdrop';
+  root.add(backdrop);
+  addBackdrop(backdrop);
+
+  const living = addLivingRoom(staticRoot);
+  const entry = addEntryway(staticRoot);
   const door = buildDoor();
   door.root.position.set(DOOR.x, 0, DOOR.z);
   door.root.rotation.y = DOOR.rotY;
+  door.root.scale.setScalar(DOOR_SCALE);
   diorama.add(door.root);
-  const porch = addPorch(diorama);
+  const porch = addPorch(staticRoot);
 
   const brandon = new Character('brandon');
-  // Left front of the rug, clear of the lamp and the coffee table. 3/4 to camera.
-  brandon.rig.root.position.set(-3.22, 0, 1.02);
-  brandon.rig.root.rotation.y = -0.42;
+  // In front of the sofa, clear of the table, 3/4 toward the camera.
+  brandon.rig.root.position.set(-0.62, 0, 0.08);
+  brandon.rig.root.rotation.y = -0.25;
   diorama.add(brandon.rig.root);
-  contactBlob(diorama, 0.38, -3.22, 1.02);
+  contactBlob(staticRoot, 0.28, -0.62, 0.08);
 
   const rae = new Character('rae');
-  // Right front of the rug, in front of the table so it cannot hide her.
-  rae.rig.root.position.set(-1.78, 0, 0.82);
-  rae.rig.root.rotation.y = -0.95;
+  rae.rig.root.position.set(-0.02, 0, 0.2);
+  rae.rig.root.rotation.y = -0.45;
   diorama.add(rae.rig.root);
-  contactBlob(diorama, 0.26, -1.78, 0.82);
+  contactBlob(staticRoot, 0.2, -0.02, 0.2);
 
   root.updateMatrixWorld(true);
   const outward = new Vector3(0, 0, 1).applyQuaternion(
@@ -85,11 +91,11 @@ export function buildHouse(scene: Scene): House {
   // Beside the door, on the porch, so the locks stay clear and both
   // the window and the overview camera can see a 3/4 of her face.
   const side = new Vector3(outward.z, 0, -outward.x);
-  const sx = hole.x + outward.x * 0.98 + side.x * 0.4;
-  const sz = hole.z + outward.z * 0.98 + side.z * 0.4;
+  const sx = hole.x + outward.x * 0.5 + side.x * 0.62;
+  const sz = hole.z + outward.z * 0.5 + side.z * 0.62;
   steffi.rig.root.position.set(sx, 0, sz);
   const toDoor = new Vector3(hole.x - sx, 0, hole.z - sz).normalize();
-  const toCam = new Vector3(-6.3 - sx, 0, 12.8 - sz).normalize();
+  const toCam = new Vector3(CAM_HINT.x - sx, 0, CAM_HINT.z - sz).normalize();
   const face = toDoor.clone().multiplyScalar(0.42).add(toCam.multiplyScalar(0.72)).normalize();
   const yaw = Math.atan2(face.x, face.z);
   steffi.rig.root.rotation.y = yaw;
@@ -97,38 +103,24 @@ export function buildHouse(scene: Scene): House {
   steffi.rig.root.userData.restYaw = yaw;
   steffi.rig.root.userData.doorYaw = Math.atan2(toDoor.x, toDoor.z);
   diorama.add(steffi.rig.root);
-  contactBlob(diorama, 0.4, steffi.rig.root.position.x, steffi.rig.root.position.z);
-  // TRELLIS Steffi has empty hands, so the grocery totes sit by her feet.
-  const sideX = Math.cos(yaw);
-  const sideZ = -Math.sin(yaw);
-  const faceX = Math.sin(yaw);
-  const faceZ = Math.cos(yaw);
-  addBox(
-    diorama,
-    0.18,
-    0.22,
-    0.13,
-    '#F3D2A6',
-    sx + sideX * 0.22 + faceX * 0.05,
-    0.11,
-    sz + sideZ * 0.22 + faceZ * 0.05,
-    { cast: true, rotY: yaw + 0.25 },
-  );
-  addBox(
-    diorama,
-    0.15,
-    0.17,
-    0.12,
-    '#F6B6C2',
-    sx - sideX * 0.18 + faceX * 0.02,
-    0.085,
-    sz - sideZ * 0.18 + faceZ * 0.02,
-    { cast: true, rotY: yaw - 0.4 },
-  );
+  contactBlob(staticRoot, 0.28, steffi.rig.root.position.x, steffi.rig.root.position.z);
+  // On the diorama, not the merged shell, so the walk-in can carry each bag.
+  addGroceryPile(diorama, sx, sz, yaw);
 
   const bird = buildBird();
-  bird.position.set(2.55, 0.62, 1.55);
+  bird.position.set(1.85, 0.55, 0.78);
   diorama.add(bird);
+
+  for (const lock of Object.values(door.locks)) mergeByMaterial(lock.body);
+  for (const lock of Object.values(door.locks)) {
+    lock.group.traverse((obj) => {
+      obj.userData.noMerge = true;
+    });
+  }
+  mergeByMaterial(door.hinge);
+  mergeByMaterial(staticRoot);
+  mergeByMaterial(backdrop);
+  mergeByMaterial(bird);
 
   diorama.updateMatrixWorld(true);
   const bounds = new Box3().setFromObject(diorama);
@@ -172,6 +164,7 @@ export function buildHouse(scene: Scene): House {
     bird,
     glows: {
       lamp: living.lamp,
+      pendant: living.pendant,
       lantern: porch.lantern,
       sconce: entry.sconce,
       window: living.window,

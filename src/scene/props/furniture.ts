@@ -1,15 +1,28 @@
 import {
-  CircleGeometry,
+  Color,
   ConeGeometry,
+  CylinderGeometry,
   ExtrudeGeometry,
   Group,
+  InstancedMesh,
+  LatheGeometry,
   Mesh,
+  Object3D,
   Shape,
   SphereGeometry,
   TorusGeometry,
+  Vector2,
 } from 'three';
-import { PALETTE, fabricMat, feltMat, ginghamTexture, stdMat, woodMaterial } from '../materials';
-import { addBox, addCyl, contactBlob, emissiveMat } from './kit';
+import {
+  PALETTE,
+  fabricMat,
+  feltMat,
+  ginghamTexture,
+  stdMat,
+  uniqueStd,
+  woodMaterial,
+} from '../materials';
+import { addBox, addCyl, boxGeo, contactBlob, emissiveMat } from './kit';
 
 let rugGeo: ExtrudeGeometry | null = null;
 
@@ -39,63 +52,118 @@ function scallopRug(): ExtrudeGeometry {
   return rugGeo;
 }
 
-export function addLivingFurniture(parent: Group): { lampLightPos: [number, number, number] } {
+const bookDummy = new Object3D();
+const bookTint = new Color();
+
+let bellGeo: LatheGeometry | null = null;
+
+function scallopBell(): LatheGeometry {
+  if (bellGeo) return bellGeo;
+  const pts: Vector2[] = [];
+  const steps = 12;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const y = -0.02 + t * 0.16;
+    const flare = Math.sin(t * Math.PI);
+    const lip = 0.012 * Math.sin(t * Math.PI * 5);
+    pts.push(new Vector2(Math.max(0.03, 0.05 + flare * 0.1 + lip), y));
+  }
+  bellGeo = new LatheGeometry(pts, 16);
+  return bellGeo;
+}
+
+export function addLivingFurniture(parent: Group): {
+  lampLightPos: [number, number, number];
+  pendant: [number, number, number];
+} {
   const rug = new Mesh(scallopRug(), fabricMat('#F4E4D4'));
-  rug.position.set(-2.7, 0.02, 0.15);
+  rug.position.set(-0.28, 0.02, -0.02);
+  rug.scale.setScalar(0.7);
   rug.receiveShadow = true;
   parent.add(rug);
-  const trim = new Mesh(new CircleGeometry(1.22, 28), stdMat(PALETTE.blush, 0.95));
-  trim.rotation.x = -Math.PI / 2;
-  trim.position.set(-2.7, 0.012, 0.15);
-  parent.add(trim);
 
   const sofa = new Group();
-  addBox(sofa, 1.85, 0.38, 0.72, PALETTE.sage, 0, 0.28, 0, {
+  addBox(sofa, 1.45, 0.36, 0.62, PALETTE.sage, 0, 0.26, 0, {
     cast: true,
     mat: feltMat(PALETTE.sage),
   });
-  addBox(sofa, 1.85, 0.48, 0.2, PALETTE.sageDark, 0, 0.58, -0.26, {
+  addBox(sofa, 1.45, 0.42, 0.16, PALETTE.sageDark, 0, 0.52, -0.22, {
     cast: true,
     mat: feltMat(PALETTE.sageDark),
   });
-  addBox(sofa, 0.2, 0.42, 0.72, PALETTE.sageDark, -0.9, 0.4, 0, {
+  addBox(sofa, 0.16, 0.4, 0.62, PALETTE.sageDark, -0.7, 0.36, 0, {
     cast: true,
     mat: feltMat(PALETTE.sageDark),
   });
-  addBox(sofa, 0.2, 0.42, 0.72, PALETTE.sageDark, 0.9, 0.4, 0, {
+  addBox(sofa, 0.16, 0.4, 0.62, PALETTE.sageDark, 0.7, 0.36, 0, {
     cast: true,
     mat: feltMat(PALETTE.sageDark),
   });
-  cushion(sofa, -0.48, 0.52, 0.04, PALETTE.cream2);
-  cushion(sofa, 0.05, 0.54, 0.02, PALETTE.blush);
-  cushion(sofa, 0.5, 0.52, 0.05, PALETTE.rose);
-  const throwMat = stdMat(PALETTE.blush, 0.92);
+  cushion(sofa, -0.38, 0.48, 0.04, PALETTE.cream2);
+  cushion(sofa, 0.02, 0.5, 0.02, PALETTE.blush);
+  cushion(sofa, 0.4, 0.48, 0.05, PALETTE.rose);
+  const throwMat = uniqueStd('#ffffff', 0.92, 0);
   throwMat.map = ginghamTexture('#F8D5D2', '#FFF6EE');
-  throwMat.color.set('#ffffff');
-  addBox(sofa, 0.7, 0.05, 0.48, PALETTE.blush, 0.15, 0.5, 0.16, { mat: throwMat, cast: true });
-  sofa.add(plushPenguin(-0.55, 0.62, 0.08));
-  sofa.add(plushBunny(0.55, 0.62, 0.06));
-  sofa.position.set(-2.85, 0, -0.72);
+  addBox(sofa, 0.62, 0.045, 0.4, PALETTE.blush, 0.12, 0.46, 0.14, { mat: throwMat, cast: true });
+  sofa.add(plushPenguin(-0.42, 0.56, 0.08));
+  sofa.add(plushBunny(0.42, 0.56, 0.06));
+  sofa.position.set(-0.32, 0, -0.4);
   parent.add(sofa);
-  contactBlob(parent, 1.05, -2.85, -0.72);
+  contactBlob(parent, 0.7, -0.32, -0.4);
 
-  parent.add(plushPig(-1.12, 0.02, 1.22));
-  parent.add(plushKitty(-3.95, 0, 0.95));
+  parent.add(plushPig(-1.15, 0.02, 0.22));
+  parent.add(plushKitty(0.55, 0.02, 0.28));
 
   const table = new Group();
-  addCyl(table, 0.42, 0.06, PALETTE.wood, 0, 0.36, 0, { mat: woodMaterial(), radiusTop: 0.42 });
+  addCyl(table, 0.32, 0.05, PALETTE.wood, 0, 0.3, 0, { mat: woodMaterial(), radiusTop: 0.32 });
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
-    addCyl(table, 0.035, 0.32, PALETTE.woodDark, Math.cos(a) * 0.22, 0.16, Math.sin(a) * 0.22);
+    addCyl(table, 0.03, 0.26, PALETTE.woodDark, Math.cos(a) * 0.16, 0.13, Math.sin(a) * 0.16);
   }
-  table.add(teapot(0.05, 0.46, 0));
-  table.position.set(-2.55, 0, 0.55);
+  table.add(teapot(-0.08, 0.38, 0.02));
+  table.add(pie(0.12, 0.34, 0.02));
+  table.position.set(0.22, 0, 0.12);
   parent.add(table);
-  contactBlob(parent, 0.48, -2.55, 0.55);
+  contactBlob(parent, 0.32, 0.22, 0.12);
 
   const shelf = new Group();
-  addBox(shelf, 0.55, 1.35, 0.28, PALETTE.wood, 0, 0.7, 0, { cast: true, mat: woodMaterial() });
-  const bookColors = [
+  addBox(shelf, 0.5, 1.15, 0.24, PALETTE.wood, 0, 0.58, 0, { cast: true, mat: woodMaterial() });
+  addChunkyBooks(shelf);
+  tinyHouse(shelf, 0.02, 1.12, 0.02);
+  shelf.position.set(-1.08, 0, -0.58);
+  parent.add(shelf);
+  contactBlob(parent, 0.26, -1.08, -0.58);
+
+  const lampAt: [number, number, number] = [-1.18, 0.92, 0.02];
+  const lamp = new Group();
+  addCyl(lamp, 0.1, 0.05, PALETTE.woodDark, 0, 0.03, 0);
+  addCyl(lamp, 0.028, 0.72, PALETTE.wood, 0, 0.4, 0);
+  const shade = new Mesh(scallopBell(), emissiveMat('#FFE2B8', 1.5));
+  shade.position.set(0, 0.78, 0);
+  shade.castShadow = false;
+  lamp.add(shade);
+  lamp.position.set(lampAt[0], 0, lampAt[2]);
+  parent.add(lamp);
+  contactBlob(parent, 0.16, lampAt[0], lampAt[2]);
+
+  const pendantAt: [number, number, number] = [-0.28, 1.58, -0.12];
+  const pendant = new Group();
+  addCyl(pendant, 0.01, 0.28, PALETTE.woodDark, 0, 0.16, 0);
+  const bell = new Mesh(scallopBell(), emissiveMat('#FFE7C2', 1.25));
+  bell.position.set(0, -0.02, 0);
+  bell.castShadow = false;
+  pendant.add(bell);
+  pendant.position.set(pendantAt[0], pendantAt[1], pendantAt[2]);
+  parent.add(pendant);
+
+  addBasket(parent, -1.18, 0.42);
+  addFloorCushion(parent, 0.62, 0.18);
+
+  return { lampLightPos: lampAt, pendant: [pendantAt[0], pendantAt[1] - 0.08, pendantAt[2]] };
+}
+
+function addChunkyBooks(shelf: Group): void {
+  const colors = [
     PALETTE.strawberry,
     PALETTE.butter,
     PALETTE.sage,
@@ -104,49 +172,75 @@ export function addLivingFurniture(parent: Group): { lampLightPos: [number, numb
     PALETTE.rose,
     PALETTE.blush,
   ];
+  const mesh = new InstancedMesh(boxGeo(0.07, 0.2, 0.16, 0.008), stdMat('#ffffff', 0.88), 15);
+  mesh.castShadow = true;
+  let n = 0;
   for (let row = 0; row < 3; row++) {
     for (let i = 0; i < 5; i++) {
-      const h = 0.22 + ((i + row) % 3) * 0.05;
-      addBox(
-        shelf,
-        0.07,
-        h,
-        0.18,
-        bookColors[(i + row) % bookColors.length]!,
-        -0.18 + i * 0.09,
-        0.28 + row * 0.4,
-        0.02,
-        { cast: true },
-      );
+      const h = 0.18 + ((i + row) % 3) * 0.045;
+      bookDummy.position.set(-0.16 + i * 0.08, 0.16 + row * 0.36, 0.02);
+      bookDummy.rotation.set(0, (i % 2) * 0.04, 0);
+      bookDummy.scale.set(1, h / 0.2, 1);
+      bookDummy.updateMatrix();
+      mesh.setMatrixAt(n, bookDummy.matrix);
+      bookTint.set(colors[(i + row) % colors.length]!);
+      mesh.setColorAt(n, bookTint);
+      n += 1;
     }
   }
-  shelf.position.set(-4.15, 0, -1.05);
-  parent.add(shelf);
-  contactBlob(parent, 0.35, -4.15, -1.05);
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  shelf.add(mesh);
+}
 
-  const lamp = new Group();
-  addCyl(lamp, 0.12, 0.06, PALETTE.woodDark, 0, 0.04, 0);
-  addCyl(lamp, 0.035, 0.85, PALETTE.wood, 0, 0.46, 0);
-  const shade = addCyl(lamp, 0.16, 0.22, PALETTE.butter, 0, 0.98, 0, {
-    radiusTop: 0.2,
-    mat: emissiveMat('#FFE2B8', 1.6),
+function tinyHouse(parent: Group, x: number, y: number, z: number): void {
+  addBox(parent, 0.12, 0.1, 0.1, PALETTE.cream, x, y, z, { cast: true });
+  const roof = new Mesh(new ConeGeometry(0.09, 0.07, 4), stdMat(PALETTE.sageDark, 0.86));
+  roof.position.set(x, y + 0.08, z);
+  roof.rotation.y = Math.PI / 4;
+  roof.castShadow = true;
+  parent.add(roof);
+}
+
+function pie(x: number, y: number, z: number): Group {
+  const g = new Group();
+  const tin = new Mesh(new CylinderGeometry(0.1, 0.09, 0.045, 14), stdMat(PALETTE.wood, 0.7));
+  tin.castShadow = true;
+  const top = new Mesh(new SphereGeometry(0.09, 12, 8), stdMat('#E7B07A', 0.7));
+  top.scale.set(1, 0.35, 1);
+  top.position.y = 0.03;
+  g.add(tin, top);
+  g.position.set(x, y, z);
+  return g;
+}
+
+function addBasket(parent: Group, x: number, z: number): void {
+  const g = new Group();
+  addCyl(g, 0.14, 0.12, PALETTE.wood, 0, 0.08, 0, { radiusTop: 0.16, mat: woodMaterial() });
+  const yarnColors = [PALETTE.blush, PALETTE.sage, PALETTE.butter];
+  yarnColors.forEach((color, i) => {
+    const ball = new Mesh(new SphereGeometry(0.045, 10, 8), feltMat(color));
+    ball.position.set((i - 1) * 0.06, 0.15, 0.01);
+    ball.castShadow = true;
+    g.add(ball);
   });
-  shade.castShadow = false;
-  lamp.position.set(-3.95, 0, 0.45);
-  parent.add(lamp);
-  contactBlob(parent, 0.22, -3.95, 0.45);
+  const needle = addCyl(g, 0.006, 0.22, PALETTE.woodDark, 0.04, 0.16, 0.04);
+  needle.rotation.z = 0.8;
+  needle.rotation.x = 0.4;
+  g.position.set(x, 0, z);
+  parent.add(g);
+  contactBlob(parent, 0.16, x, z);
+}
 
-  const pendant = new Group();
-  addCyl(pendant, 0.012, 0.28, PALETTE.woodDark, 0, 0.14, 0);
-  const bell = addCyl(pendant, 0.1, 0.12, PALETTE.butter, 0, -0.02, 0, {
-    radiusTop: 0.16,
-    mat: emissiveMat('#FFE7C2', 1.35),
-  });
-  bell.castShadow = false;
-  pendant.position.set(-2.4, 2.15, -0.35);
-  parent.add(pendant);
-
-  return { lampLightPos: [-3.95, 1.05, 0.45] };
+function addFloorCushion(parent: Group, x: number, z: number): void {
+  const puff = new Mesh(new SphereGeometry(0.16, 14, 10), feltMat(PALETTE.blush));
+  puff.scale.set(1.15, 0.38, 1.05);
+  puff.position.set(x, 0.07, z);
+  puff.castShadow = true;
+  parent.add(puff);
+  const button = new Mesh(new SphereGeometry(0.025, 8, 6), feltMat(PALETTE.rose));
+  button.position.set(x, 0.12, z + 0.02);
+  parent.add(button);
 }
 
 function cushion(parent: Group, x: number, y: number, z: number, color: string): void {

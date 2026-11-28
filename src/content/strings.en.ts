@@ -40,7 +40,11 @@ export const STRINGS = {
   night: 'Night night, Rae!',
   close: 'Back',
   helperJar: 'Helper jar',
-  nudge: ['Ooh, so close!', "Let's look again!", 'Muse has an idea!'] as const,
+  nudge: [
+    "Ooh, close! Let's count together!",
+    'Is it this one, or this one?',
+    "Let's tap it together!",
+  ] as const,
   praiseRae: ['Yes!', 'Yay!', 'Super!', 'You did it!', 'Love that!'] as const,
   praiseDad: ['Nice!', 'Lovely!', "That's it!"] as const,
   locks: {
@@ -55,6 +59,7 @@ export const STRINGS = {
     'Oops! The baguette bonked me!',
     'Look, a little bird!',
     'Silly Mummy! Bag on my head!',
+    'The door is opening! Here I come!',
   ] as const,
   titleHello: "Hi Rae! Let's open the door for Mummy!",
   titleResume: "Mummy's still at the door! Let's keep going!",

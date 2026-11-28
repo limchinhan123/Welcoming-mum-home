@@ -73,7 +73,7 @@ export function addCyl(
     geo = new CylinderGeometry(rt, radius, h, 12);
     cyls.set(key, geo);
   }
-  const mesh = new Mesh(geo, opts?.mat ?? stdMat(color, 0.84));
+  const mesh = new Mesh(geo, opts?.mat ?? stdMat(color, 0.86));
   mesh.position.set(x, y, z);
   mesh.castShadow = opts?.cast ?? true;
   mesh.receiveShadow = true;
@@ -206,10 +206,17 @@ export function contactBlob(parent: Group, radius: number, x: number, z: number,
   return mesh;
 }
 
+const glowCache = new Map<string, MeshStandardMaterial>();
+
 export function emissiveMat(color: string, intensity = 0.7): MeshStandardMaterial {
-  const mat = uniqueStd(color, 0.6, 0);
-  mat.emissive = new Color(color);
-  mat.emissiveIntensity = intensity;
+  const key = `${color}|${intensity}`;
+  let mat = glowCache.get(key);
+  if (!mat) {
+    mat = uniqueStd(color, 0.55, 0);
+    mat.emissive = new Color(color);
+    mat.emissiveIntensity = intensity;
+    glowCache.set(key, mat);
+  }
   return mat;
 }
 

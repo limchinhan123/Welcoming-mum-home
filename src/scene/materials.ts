@@ -1,6 +1,7 @@
 import {
   CanvasTexture,
   Color,
+  DoubleSide,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   NoColorSpace,
@@ -112,8 +113,11 @@ function noise(x: number, y: number): number {
   return n - Math.floor(n);
 }
 
+let woodTex: CanvasTexture | null = null;
+
 /** Honey planks: low contrast, visible seams, soft grain. Cached. */
 export function woodTexture(): CanvasTexture {
+  if (woodTex) return woodTex;
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 256;
@@ -147,7 +151,8 @@ export function woodTexture(): CanvasTexture {
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
   tex.repeat.set(2.2, 2.2);
-  return markSrgb(tex) as CanvasTexture;
+  woodTex = markSrgb(tex) as CanvasTexture;
+  return woodTex;
 }
 
 let plasterTex: CanvasTexture | null = null;
@@ -299,6 +304,80 @@ export function pictureTexture(): CanvasTexture {
   return markSrgb(new CanvasTexture(c)) as CanvasTexture;
 }
 
+let floorMat: MeshStandardMaterial | null = null;
+/** Floor planks, more repeats than the furniture wood so the boards read. */
+export function floorMaterial(): MeshStandardMaterial {
+  if (!floorMat) {
+    const map = woodTexture().clone();
+    map.repeat.set(3.6, 5.2);
+    map.needsUpdate = true;
+    floorMat = new MeshStandardMaterial({
+      color: '#F6E7D0',
+      map,
+      roughness: 0.84,
+      metalness: 0,
+    });
+  }
+  return floorMat;
+}
+
+let curtainTex: CanvasTexture | null = null;
+/** Pink gingham with a few flat flowers for the window curtains. */
+export function curtainTexture(): CanvasTexture {
+  if (curtainTex) return curtainTex;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 160;
+  const g = c.getContext('2d')!;
+  const a = '#F6C5D0';
+  const b = '#FFF1F4';
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      g.fillStyle = (x + y) % 2 === 0 ? a : b;
+      g.fillRect(x * 16, y * 20, 16, 20);
+    }
+  }
+  const flowers: [number, number][] = [
+    [28, 36],
+    [84, 58],
+    [46, 96],
+    [100, 124],
+    [22, 132],
+  ];
+  for (const [x, y] of flowers) {
+    g.fillStyle = '#E07A8C';
+    g.beginPath();
+    g.arc(x, y, 6, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#F3D48A';
+    g.beginPath();
+    g.arc(x, y, 2.2, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#6E9A72';
+    g.beginPath();
+    g.ellipse(x + 7, y + 2, 5, 2.5, 0.6, 0, Math.PI * 2);
+    g.fill();
+  }
+  curtainTex = markSrgb(new CanvasTexture(c)) as CanvasTexture;
+  curtainTex.wrapS = RepeatWrapping;
+  curtainTex.wrapT = RepeatWrapping;
+  return curtainTex;
+}
+
+let curtainMat: MeshStandardMaterial | null = null;
+export function curtainMaterial(): MeshStandardMaterial {
+  if (!curtainMat) {
+    curtainMat = new MeshStandardMaterial({
+      color: '#ffffff',
+      map: curtainTexture(),
+      roughness: 0.92,
+      metalness: 0,
+      side: DoubleSide,
+    });
+  }
+  return curtainMat;
+}
+
 let woodMat: MeshStandardMaterial | null = null;
 export function woodMaterial(): MeshStandardMaterial {
   if (!woodMat) {
@@ -385,7 +464,11 @@ export function disposeMaterialCaches(): void {
   woodMat?.dispose();
   plasterMat?.dispose();
   brass?.dispose();
+  floorMat?.dispose();
+  curtainMat?.dispose();
   woodMat = null;
   plasterMat = null;
   brass = null;
+  floorMat = null;
+  curtainMat = null;
 }

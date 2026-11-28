@@ -117,26 +117,35 @@ export class Character {
 function museLabel(height: number): Mesh {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
-  canvas.height = 96;
+  canvas.height = 160;
   const g = canvas.getContext('2d');
   if (!g) return new Mesh();
-  g.clearRect(0, 0, 256, 96);
+  g.clearRect(0, 0, 256, 160);
   g.fillStyle = '#F2A7B5';
   g.beginPath();
-  g.roundRect(6, 10, 244, 76, 28);
+  g.roundRect(4, 4, 248, 152, 26);
   g.fill();
   g.fillStyle = '#FFFFFF';
-  g.font = '700 58px sans-serif';
+  g.font = '700 64px sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText('Muse', 128, 50);
+  g.fillText('Muse', 128, 62);
   const map = new CanvasTexture(canvas);
   map.colorSpace = SRGBColorSpace;
   const mesh = new Mesh(
-    new PlaneGeometry(height * 0.16, height * 0.055),
-    new MeshBasicMaterial({ map, transparent: true, depthWrite: false }),
+    new PlaneGeometry(height * 0.24, height * 0.15),
+    new MeshBasicMaterial({
+      map,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }),
   );
-  mesh.position.set(0, height * 0.36, height * 0.2);
+  // Sits on the red shirt and covers the garbled bake underneath the word.
+  mesh.position.set(0, height * 0.36, height * 0.32);
+  mesh.renderOrder = 2;
   mesh.castShadow = false;
   mesh.receiveShadow = false;
   mesh.name = 'muse-label';

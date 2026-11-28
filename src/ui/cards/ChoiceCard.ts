@@ -150,6 +150,7 @@ export function choiceCard(
       btn.classList.add('pressed');
       onPick(index, value);
     });
+    btn.dataset.choice = '1';
     if (value === q.answer) btn.dataset.answer = '1';
     options.append(btn);
   });

@@ -1,11 +1,14 @@
-import type { MeshStandardMaterial } from 'three';
 import {
   CircleGeometry,
+  Color,
   ConeGeometry,
   CylinderGeometry,
   ExtrudeGeometry,
   Group,
+  InstancedMesh,
+  Matrix4,
   Mesh,
+  MeshBasicMaterial,
   Object3D,
   Path,
   SphereGeometry,
@@ -176,6 +179,7 @@ export function buildDoor(): DoorRig {
   };
 
   const locks = {} as Record<LockId, LockRig>;
+  const socketSlots: Object3D[] = [];
   for (const id of ORDER) {
     const [x, y] = spots[id];
     const [pw, ph] = plateSize[id];
@@ -189,17 +193,35 @@ export function buildDoor(): DoorRig {
     group.add(body);
     const sockets: Object3D[] = [];
     for (let i = 0; i < 4; i++) {
-      const sock = new Mesh(
-        new TorusGeometry(0.02, 0.007, 6, 10),
-        uniqueStd(PALETTE.brass, 0.4, 0.2),
-      );
+      const sock = new Object3D();
       sock.position.set(-0.09 + i * 0.06, -ph * 0.5 - 0.04, 0.02);
       group.add(sock);
       sockets.push(sock);
+      socketSlots.push(sock);
     }
     hinge.add(group);
     locks[id] = { id, group, body, sockets, falling: false };
   }
+
+  const socketMesh = new InstancedMesh(
+    new TorusGeometry(0.02, 0.007, 6, 10),
+    new MeshBasicMaterial({ color: '#ffffff' }),
+    socketSlots.length,
+  );
+  const socketOf = new Map<Object3D, number>();
+  hinge.updateMatrixWorld(true);
+  const invHinge = new Matrix4().copy(hinge.matrixWorld).invert();
+  const brass = new Color(PALETTE.brass);
+  socketSlots.forEach((sock, i) => {
+    socketMesh.setMatrixAt(i, sock.matrixWorld.clone().premultiply(invHinge));
+    socketMesh.setColorAt(i, brass);
+    socketOf.set(sock, i);
+  });
+  socketMesh.instanceMatrix.needsUpdate = true;
+  if (socketMesh.instanceColor) socketMesh.instanceColor.needsUpdate = true;
+  socketMesh.userData.noMerge = true;
+  hinge.add(socketMesh);
+  const spark = new Color();
 
   const api: DoorRig = {
     root,
@@ -209,24 +231,16 @@ export function buildDoor(): DoorRig {
     setSparkles(id, sparkles) {
       const lock = locks[id];
       lock.sockets.forEach((sock, i) => {
-        const mat = (sock as Mesh).material as MeshStandardMaterial;
+        const idx = socketOf.get(sock);
+        if (idx === undefined) return;
         const sp = sparkles[i];
-        if (!sp) {
-          mat.emissive.set(PALETTE.brass);
-          mat.emissiveIntensity = 0;
-          mat.color.set(PALETTE.brass);
-          return;
-        }
-        const col =
-          sp.by === 'brandon'
-            ? PALETTE.blueberry
-            : sp.by === 'team'
-              ? PALETTE.butter
-              : PALETTE.strawberry;
-        mat.color.set(col);
-        mat.emissive.set(col);
-        mat.emissiveIntensity = 0.7;
+        if (!sp) spark.set(PALETTE.brass);
+        else if (sp.by === 'brandon') spark.set(PALETTE.blueberry);
+        else if (sp.by === 'team') spark.set(PALETTE.butter);
+        else spark.set(PALETTE.strawberry);
+        socketMesh.setColorAt(idx, spark);
       });
+      if (socketMesh.instanceColor) socketMesh.instanceColor.needsUpdate = true;
     },
     pop(id) {
       locks[id].falling = true;
