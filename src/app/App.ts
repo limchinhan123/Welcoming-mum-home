@@ -98,6 +98,7 @@ export function startApp(): void {
       },
       onSubmit: () => submitEntry(),
       onDigit: (d) => pushDigit(d),
+      onBackspace: () => popDigit(),
       onReplay: () => {
         const q = store.session?.lanes.rae.current ?? store.session?.lanes.brandon.current;
         if (q) speak(q.prompt.say);
@@ -185,6 +186,12 @@ export function startApp(): void {
   function pushDigit(d: string) {
     if (entry.length >= 2) return;
     entry += d;
+    ui.setEntry(entry);
+  }
+
+  function popDigit() {
+    if (!entry) return;
+    entry = entry.slice(0, -1);
     ui.setEntry(entry);
   }
 

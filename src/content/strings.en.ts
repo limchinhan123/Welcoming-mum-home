@@ -23,6 +23,7 @@ export const STRINGS = {
   daddyIntro:
     'Hi Daddy. Type the answer, then press Enter. J, K, L and semicolon pick a picture. Rae sets the pace.',
   enter: 'Enter',
+  backspace: 'Backspace',
   replay: 'Hear it again',
   pause: 'Pause',
   keepPlaying: 'Keep playing',

@@ -18,6 +18,7 @@ export interface GameplayHandlers {
   onPiece: (pieceId: string) => void;
   onSubmit: () => void;
   onDigit: (d: string) => void;
+  onBackspace: () => void;
   onReplay: () => void;
   onTeam: () => void;
 }
@@ -32,7 +33,7 @@ export class GameplayView {
   private readonly banner: HTMLElement;
   private readonly team: HTMLElement;
   private readonly teamSegs: HTMLElement;
-  private mode: Mode = 'together';
+  private lastSub: { text: string; speaker?: string } = { text: '' };
   private readonly hintState: Record<PlayerId, { step: 0 | 1 | 2 | 3; shimmer: boolean }> = {
     rae: { step: 0, shimmer: false },
     brandon: { step: 0, shimmer: false },
@@ -64,7 +65,6 @@ export class GameplayView {
   }
 
   setMode(mode: Mode): void {
-    this.mode = mode;
     document.body.classList.toggle('mode-turns', mode === 'turns');
     document.body.classList.toggle('mode-solo', mode === 'solo');
     document.body.classList.toggle('mode-together', mode === 'together');
@@ -90,8 +90,14 @@ export class GameplayView {
   }
 
   setSubtitle(text: string, speaker?: string): void {
-    const prompts = [...this.root.querySelectorAll('.prompt')].map((node) => node.textContent);
-    const duplicate = speaker !== 'steffi' && prompts.includes(text);
+    this.lastSub = { text, speaker };
+    const norm = (value: string | null) =>
+      (value ?? '').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+    const needle = norm(text);
+    const prompts = [...this.root.querySelectorAll('.prompt, .sum')].map((node) =>
+      norm(node.textContent),
+    );
+    const duplicate = speaker !== 'steffi' && prompts.includes(needle);
     this.subs.textContent = duplicate ? '' : text;
     this.subs.classList.toggle('is-empty', duplicate || text.length === 0);
   }
@@ -110,17 +116,20 @@ export class GameplayView {
       );
       return;
     }
-    const card = mountQuestion(player, question, entry, this.mode, this.handlers);
+    const card = mountQuestion(player, question, entry, this.handlers);
     lane.append(card);
     const hint = this.hintState[player];
     if (hint.step > 0 || hint.shimmer) paintHint(card, hint.step, hint.shimmer);
+    this.setSubtitle(this.lastSub.text, this.lastSub.speaker);
   }
 
   setEntry(entry: string): void {
     const slots = this.dad.querySelectorAll('.digit');
     const shown = entry.padEnd(2, ' ').slice(0, 2);
+    const caret = entry.length >= 2 ? 1 : entry.length;
     slots.forEach((slot, i) => {
       slot.textContent = shown[i]?.trim() ? shown[i]! : '';
+      slot.classList.toggle('is-active', i === caret);
     });
   }
 

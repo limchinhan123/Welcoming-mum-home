@@ -1,11 +1,11 @@
-import type { ChoiceQuestion, Mode, PlayerId, Question } from '../../game/types';
+import type { ChoiceQuestion, PlayerId, Question } from '../../game/types';
 import { hashString } from '../../game/generators/helpers';
 import { letterStrip, nextTypeLetter, typeablesOf } from '../../game/typing';
 import { mulberry32 } from '../../game/rng';
 import { itemIcon } from '../icons';
 import { h } from '../h';
 import { choiceCard } from './ChoiceCard';
-import { mathCard, turnsPad } from './MathCard';
+import { mathCard, numberPad } from './MathCard';
 import { shapeSvg } from './shapeSvg';
 
 const SWATCH: Record<string, string> = {
@@ -34,6 +34,7 @@ export interface MountHandlers {
   onPiece: (pieceId: string) => void;
   onSubmit: () => void;
   onDigit: (digit: string) => void;
+  onBackspace: () => void;
   onReplay: () => void;
 }
 
@@ -223,15 +224,14 @@ export function mountQuestion(
   player: PlayerId,
   q: Question,
   entry: string,
-  mode: Mode,
   handlers: MountHandlers,
 ): HTMLElement {
   if (q.input === 'type' && player === 'rae') return typeCard(q, entry, handlers);
   if (q.input === 'drag') return jigsawCard(q, entry, handlers);
   if (q.input === 'number' || (q.input === 'confirm' && q.type !== 'b_dare')) {
     const card = mathCard(q, entry, handlers.onSubmit);
-    if (mode === 'turns' && q.input === 'number')
-      card.append(turnsPad(handlers.onDigit, handlers.onSubmit));
+    if (q.input === 'number')
+      card.append(numberPad(handlers.onDigit, handlers.onBackspace, handlers.onSubmit));
     return card;
   }
   if (q.input === 'confirm' && q.type === 'b_dare') {
