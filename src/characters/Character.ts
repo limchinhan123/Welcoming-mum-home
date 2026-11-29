@@ -34,6 +34,7 @@ export class Character {
   private spin = 0;
   private spinning = false;
   private mounted = false;
+  private fallback: Group | null = null;
   private readonly phase: number;
 
   constructor(id: FigureId) {
@@ -46,8 +47,26 @@ export class Character {
     this.rig = { root };
   }
 
+  /** 'real' once the TRELLIS mesh is on, 'placeholder' while the stand-in shows, 'none' before either. */
+  get kind(): 'real' | 'placeholder' | 'none' {
+    if (this.fallback) return 'placeholder';
+    return this.mounted ? 'real' : 'none';
+  }
+
+  /** Mounts the real mesh. A late arrival replaces the stand-in, so a slow load never sticks. */
   mount(model: Group): void {
-    if (this.mounted) return;
+    if (this.mounted && !this.fallback) return;
+    if (this.fallback) {
+      this.pivot.remove(this.fallback);
+      this.fallback.traverse((obj) => {
+        const mesh = obj as Mesh;
+        if (mesh.isMesh) {
+          mesh.geometry.dispose();
+          (mesh.material as MeshStandardMaterial).dispose();
+        }
+      });
+      this.fallback = null;
+    }
     this.mounted = true;
     this.pivot.add(model);
     if (this.id === 'rae') this.pivot.add(museLabel(this.height));
@@ -67,7 +86,10 @@ export class Character {
     head.position.y = this.height * 0.74;
     head.castShadow = true;
     head.receiveShadow = false;
-    this.pivot.add(body, head);
+    const stand = new Group();
+    stand.add(body, head);
+    this.fallback = stand;
+    this.pivot.add(stand);
   }
 
   /** Baked faces ignore expression swaps. Kept so the beat still calls it. */

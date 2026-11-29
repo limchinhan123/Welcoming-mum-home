@@ -13,6 +13,8 @@ export interface GameHooks {
     muted: boolean;
     musicOn: boolean;
   };
+  /** Which family figures show the real TRELLIS mesh. The live audit fails on any placeholder. */
+  avatarStatus(): { id: string; kind: 'real' | 'placeholder' | 'none' }[];
   answerCorrect(lane: PlayerId): void;
   answerWrong(lane: PlayerId): void;
   input(intent: InputIntent): void;

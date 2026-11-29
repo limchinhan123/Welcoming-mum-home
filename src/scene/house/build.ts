@@ -15,6 +15,8 @@ import { addPorch } from './porch';
 import { addLivingRoom } from './room-living';
 import { addShell } from './shell';
 
+const FIGURE_WAIT_MS = 12000;
+
 export interface GlowSpots {
   lamp: [number, number, number];
   pendant: [number, number, number];
@@ -125,31 +127,44 @@ export function buildHouse(scene: Scene): House {
   diorama.updateMatrixWorld(true);
   const bounds = new Box3().setFromObject(diorama);
 
+  // The scene opens after at most FIGURE_WAIT_MS with stand-ins if the meshes are slow. They are
+  // never final: the load keeps going (with retries) and swaps in the real family when it lands.
+  const mountAll = (models: NonNullable<Awaited<ReturnType<typeof loadFigureModels>>>) => {
+    brandon.mount(models.brandon);
+    rae.mount(models.rae);
+    steffi.mount(models.steffi);
+  };
+  const standIns = () => {
+    brandon.useFallback();
+    rae.useFallback();
+    steffi.useFallback();
+  };
   const ready = new Promise<void>((resolve) => {
-    let settled = false;
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      resolve();
+    };
     const timer = window.setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      brandon.useFallback();
-      rae.useFallback();
-      steffi.useFallback();
-      resolve();
-    }, 8000);
-    void loadFigureModels().then((models) => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timer);
-      if (!models) {
-        brandon.useFallback();
-        rae.useFallback();
-        steffi.useFallback();
-      } else {
-        brandon.mount(models.brandon);
-        rae.mount(models.rae);
-        steffi.mount(models.steffi);
+      standIns();
+      open();
+    }, FIGURE_WAIT_MS);
+    void (async () => {
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const models = await loadFigureModels();
+        if (models) {
+          window.clearTimeout(timer);
+          mountAll(models);
+          open();
+          return;
+        }
+        await new Promise((r) => window.setTimeout(r, 1500 * (attempt + 1)));
       }
-      resolve();
-    });
+      window.clearTimeout(timer);
+      standIns();
+      open();
+    })();
   });
 
   let birdBase = 0.62;

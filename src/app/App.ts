@@ -390,6 +390,9 @@ export function startApp(): void {
   };
   window.addEventListener('keydown', onKey('keydown'));
   window.addEventListener('keyup', onKey('keyup'));
+  // Lost keyups (alt-tab, Mac screenshot shortcuts) must never leave keys "held".
+  window.addEventListener('blur', () => router.releaseAll());
+  document.addEventListener('visibilitychange', () => router.releaseAll());
   window.addEventListener('contextmenu', (ev) => ev.preventDefault());
   window.addEventListener('resize', () => {
     const size = stage.resize();
@@ -535,6 +538,9 @@ export function startApp(): void {
           muted: audio.muted,
           musicOn: audio.musicOn,
         };
+      },
+      avatarStatus() {
+        return [house.brandon, house.rae, house.steffi].map((c) => ({ id: c.id, kind: c.kind }));
       },
       answerCorrect(lane: PlayerId) {
         store.answerCorrect(lane);

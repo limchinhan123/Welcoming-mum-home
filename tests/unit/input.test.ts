@@ -93,4 +93,36 @@ describe('InputRouter', () => {
     expect(router.handleKey(down('KeyR', 30, { ctrlKey: true })).prevent).toBe(false);
     expect(router.handleKey(down('F5', 40)).prevent).toBe(false);
   });
+
+  it('types a letter even when an IME reports key "Process"', () => {
+    const router = new InputRouter();
+    router.setOwner('rae');
+    const routed = router.handleKey(down('KeyY', 0, { key: 'Process' }));
+    expect(routed.intent).toMatchObject({ player: 'rae', kind: 'letter', value: 'y' });
+  });
+
+  it('never gets stuck in a chord when keyups were lost', () => {
+    const router = new InputRouter();
+    router.setOwner('rae');
+    // Mac screenshot shortcut: Shift, 3 and 4 go down, no keyups arrive.
+    router.handleKey(down('ShiftLeft', 0, { key: 'Shift' }));
+    router.handleKey(down('Digit3', 5, { key: '3', metaKey: true }));
+    router.handleKey(down('Digit4', 10, { key: '4', metaKey: true }));
+    router.handleKey(down('KeyQ', 12));
+    router.handleKey(down('KeyW', 14));
+    router.handleKey(down('KeyE', 16));
+    expect(router.handleKey(down('KeyY', 3000)).intent).toMatchObject({
+      kind: 'letter',
+      value: 'y',
+    });
+  });
+
+  it('releaseAll clears held keys right away', () => {
+    const router = new InputRouter();
+    router.setOwner('rae');
+    router.handleKey(down('KeyA', 0));
+    router.handleKey(down('KeyB', 10));
+    router.releaseAll();
+    expect(router.handleKey(down('KeyY', 20)).intent).toMatchObject({ kind: 'letter', value: 'y' });
+  });
 });
